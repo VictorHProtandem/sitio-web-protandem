@@ -1,1049 +1,137 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Protándem Ingeniería</title>
-<meta name="description" content="Estructuras, geotecnia e infraestructura en toda la República Mexicana. Proyectos para constructoras e inmobiliarias, y casas a la medida para familias.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23121417' stroke='%23C5A47E' stroke-width='2'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='800' font-style='italic' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&display=swap">
-<style>
-/* Paleta y tipografías oficiales del dossier: piedra pizarra, bronce, Cinzel y Montserrat. */
-:root{
-  --slate-dark:#121417;--slate-medium:#1C1F24;--slate-light:#2A2E35;
-  --bronze:#C5A47E;--bronze-light:#E2C9A6;--bronze-dark:#8C6D46;--bronze-text:#775A36;
-  --white:#FFFFFF;--offwhite:#F7F6F4;--sand:#F0EDE8;--text:#1E2022;--muted:#5A6065;--border:#E2DED8;
-  --on-dark:#D8D4CE;--on-dark-2:#A8AEB5;
-  --gold:linear-gradient(135deg,#9C7A50 0%,#DFC6A3 50%,#8C6D46 100%);
-  --slate-grad:radial-gradient(circle at 50% 35%,#23272E 0%,#101215 100%);
-  --ok:#1C6B47;--warn:#8A5A00;--bad:#A92C1E;--water:#1178A8;
-  --soil-fill:#B7AD9C;--soil-crust:#C5A77C;--soil-clay:#A98A6B;--soil-sand:#D6BC7F;--soil-tuff:#BCA88A;--soil-deep:#9F9A83;--soil-rock:#8A9299;--hatch:rgba(18,20,23,.32);
-  --serif:"Cinzel",Georgia,"Times New Roman",serif;--sans:"Montserrat","Segoe UI",system-ui,sans-serif;
-  color-scheme:light;
-}
-[hidden]{display:none!important}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--white);color:var(--text);font:400 1.0313rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--slate-dark)}
-h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
-ul,ol{padding:0;list-style:none}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--bronze-dark);outline-offset:2px}
-.dark :focus-visible,.top :focus-visible{outline-color:var(--bronze-light)}
-h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:.03em;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(2.2rem,5vw,3.9rem)}
-h2{font-size:clamp(1.7rem,3.2vw,2.6rem)}
-h3{font-size:1.14rem;font-weight:700;line-height:1.35;text-wrap:balance}
-.wrap{max-width:1200px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-text)}
-.dark .eyebrow{color:var(--bronze)}
-.rule{width:72px;height:3px;background:var(--gold)}
-.muted{color:var(--muted)}
-.dark .muted{color:var(--on-dark-2)}
-.lede{font-size:1.14rem;max-width:44rem}
-.sect{padding-block:clamp(56px,7vw,92px)}
-.sect>.wrap{display:grid;gap:clamp(28px,4vw,46px)}
-.sect.alt{background:var(--offwhite)}
-.dark{background:var(--slate-grad);color:var(--white);position:relative}
-.dark::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(125deg,rgba(255,255,255,.03) 0%,transparent 40%,rgba(0,0,0,.4) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.01) 0,rgba(255,255,255,.01) 2px,transparent 2px,transparent 8px)}
-.dark>*{position:relative}
-.head{display:grid;gap:13px;max-width:50rem}
-.btn{display:inline-block;background:var(--slate-dark);color:var(--white);border:1.5px solid var(--slate-dark);font:700 .97rem/1.25 var(--sans);text-decoration:none;text-align:center;padding:14px 22px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.btn:hover{background:var(--bronze-dark);border-color:var(--bronze-dark)}
-.btn.gold{background:var(--bronze);border-color:var(--bronze);color:var(--slate-dark)}
-.btn.gold:hover{background:var(--bronze-light);border-color:var(--bronze-light)}
-.btn.line{background:transparent;color:var(--slate-dark)}
-.btn.line:hover{background:var(--slate-dark);color:var(--white);border-color:var(--slate-dark)}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-
-/* Cabecera */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--slate-dark);color:var(--white);border-bottom:1px solid var(--bronze-dark)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
-.iso{flex:none;width:40px;height:40px;border-radius:50%;background:var(--slate-medium);color:var(--white);border:1.5px solid var(--bronze);display:grid;place-items:center;font:italic 800 1.3rem/1 var(--sans)}
-.wordmark{display:grid;line-height:1.1}
-.wordmark b{font:700 1.14rem/1.1 var(--serif);letter-spacing:.13em;color:var(--bronze-light)}
-.wordmark span{font-size:.6rem;font-weight:500;letter-spacing:.38em;color:var(--on-dark)}
-.routes{display:flex;border:1px solid var(--bronze-dark)}
-.routes a{padding:9px 15px;text-decoration:none;font-weight:600;font-size:.88rem;color:var(--on-dark);white-space:nowrap}
-.routes a+a{border-left:1px solid var(--bronze-dark)}
-.routes a:hover{color:var(--bronze-light)}
-.routes a[aria-current=page]{background:var(--bronze);color:var(--slate-dark)}
-@media (max-width:560px){.wordmark span{display:none}.wordmark b{font-size:.92rem;letter-spacing:.08em}.iso{width:34px;height:34px;font-size:1.1rem}.routes a{padding:8px 9px;font-size:.78rem}.top .wrap{gap:8px}}
-.subnav{background:var(--sand);border-bottom:1px solid var(--border);overflow-x:auto}
-.subnav ul{display:flex;gap:26px;padding-block:11px;white-space:nowrap}
-.subnav a{font-size:.88rem;font-weight:600;text-decoration:none;color:var(--text)}
-.subnav a:hover{color:var(--bronze-text);text-decoration:underline}
-
-/* Portada */
-.hero{padding-block:clamp(44px,6vw,76px)}
-.hero>.wrap{display:grid;gap:clamp(28px,4vw,42px)}
-.hero-t{display:grid;gap:14px;text-align:center;justify-items:center}
-.pillars{font-size:.78rem;font-weight:600;letter-spacing:.24em;color:var(--bronze)}
-.hero-t .lede{color:var(--on-dark)}
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.door{display:grid;gap:15px;align-content:start;padding:clamp(22px,3vw,34px);border:1px solid rgba(197,164,126,.45);background:rgba(255,255,255,.035);text-decoration:none;color:var(--white);transition:border-color .15s,background .15s,transform .15s}
-.door:hover{border-color:var(--bronze-light);background:rgba(197,164,126,.09);transform:translateY(-3px)}
-.door svg{width:100%;height:auto;max-height:170px;display:block}
-.door .who{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
-.door h2{font-size:clamp(1.45rem,2.5vw,2rem)}
-.door p{color:var(--on-dark)}
-.door ul{display:grid;gap:7px;font-size:.95rem;color:var(--on-dark)}
-.door li{padding-left:18px;position:relative}
-.door li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--bronze)}
-.go{justify-self:start;background:var(--bronze);color:var(--slate-dark);font-weight:700;padding:12px 20px}
-.door:hover .go{background:var(--bronze-light)}
-@media (max-width:780px){.doors{grid-template-columns:minmax(0,1fr)}}
-
-/* Encabezado de ruta */
-.intro{padding-block:clamp(40px,5vw,66px)}
-.intro .wrap{display:grid;gap:15px}
-.intro .lede{color:var(--on-dark)}
-
-/* Campos */
-fieldset{border:0;margin:0;padding:0;min-width:0}
-legend,.lbl{display:block;font-weight:700;font-size:.95rem;padding:0;margin-bottom:9px}
-.help{display:block;font-size:.88rem;font-weight:400;color:var(--muted);line-height:1.45}
-legend .help,.lbl .help{margin-top:2px}
-input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{width:100%;padding:12px;border:1.5px solid #B9B3A8;background:var(--white);color:var(--text);font:500 1rem var(--sans);border-radius:0}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--bronze-dark);outline-offset:0;border-color:var(--bronze-dark)}
-.grid-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.grid-f .full{grid-column:1/-1}
-.grid-3f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media (max-width:560px){.grid-f{grid-template-columns:minmax(0,1fr)}}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
-.opt{position:relative;display:block}
-.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opt span{display:block;height:100%;padding:12px 13px;border:1.5px solid #B9B3A8;background:var(--white);font-weight:600;font-size:.95rem;line-height:1.3}
-.opt small{display:block;font-weight:400;font-size:.82rem;color:var(--muted);margin-top:3px;line-height:1.35}
-.opt input:hover+span{border-color:var(--bronze-dark)}
-.opt input:checked+span{background:var(--slate-dark);border-color:var(--slate-dark);color:var(--white)}
-.opt input:checked+span small{color:var(--on-dark)}
-.opt input:focus-visible+span{outline:3px solid var(--bronze-dark);outline-offset:2px}
-.counter{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px;border-bottom:1px solid var(--border)}
-.counter b{display:block}
-.ctl{display:flex;align-items:center;gap:6px;flex:none}
-.ctl button{width:42px;height:42px;border:1.5px solid var(--slate-dark);background:var(--white);color:var(--slate-dark);font:600 1.3rem/1 var(--sans);cursor:pointer}
-.ctl button:hover:not(:disabled){background:var(--slate-dark);color:var(--white)}
-.ctl button:disabled{opacity:.3;cursor:default}
-.ctl output{min-width:2ch;text-align:center;font-weight:800;font-size:1.2rem}
-.note{font-size:.92rem;padding:11px 13px;background:var(--sand);border-left:3px solid var(--bronze-dark)}
-.note.warn{border-left-color:var(--warn)}
-.err{color:var(--bad);font-size:.88rem;font-weight:600}
-
-/* Ficha de proyecto */
-.brief{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,46px);align-items:start}
-.brief-form{display:grid;gap:24px;min-width:0}
-.panel{position:sticky;top:90px;display:grid;gap:17px;padding:clamp(20px,2.6vw,30px);background:var(--slate-grad);color:var(--white);border:1px solid var(--bronze-dark);min-width:0}
-.panel h3{font:700 1.3rem/1.2 var(--serif);color:var(--bronze-light);letter-spacing:.03em}
-.panel .sum{font-size:.93rem;color:var(--on-dark)}
-.svc{display:grid;gap:1px}
-.svc label{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:9px;align-items:start;padding:8px 0;border-bottom:1px solid rgba(197,164,126,.25);font-size:.92rem;line-height:1.35;cursor:pointer}
-.svc input{margin:2px 0 0;width:17px;height:17px;accent-color:var(--bronze)}
-.tagS{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze);padding-top:3px}
-.panel .note{background:rgba(255,255,255,.06);border-left-color:var(--bronze);color:var(--on-dark)}
-.panel input{border-color:var(--bronze-dark)}
-.panel .lbl{color:var(--bronze-light);font-size:.84rem;margin-bottom:5px}
-.panel .err{color:#FFB3A8}
-.send{display:grid;gap:12px}
-.send .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.send .btn{padding:13px 8px;font-size:.92rem}
-.copy{background:none;border:0;padding:0;color:inherit;font:600 .86rem var(--sans);text-decoration:underline;cursor:pointer;justify-self:start}
-.status{font-size:.88rem;min-height:1.3em}
-@media (max-width:920px){.brief{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
-
-/* Explorador */
-.explorer{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.ex-draw{background:var(--offwhite);border:1px solid var(--bronze-dark);min-width:0}
-.ex-draw svg{display:block;width:100%;height:auto}
-.ex-panel{display:grid;gap:20px;min-width:0}
-input[type=range]{width:100%;accent-color:var(--bronze-dark);margin:0;height:28px}
-.slide-h{display:flex;justify-content:space-between;align-items:baseline}
-.slide-h output{font:700 1.8rem/1 var(--serif);color:var(--bronze-text)}
-.res{border-top:2px solid var(--slate-dark)}
-.res>div{display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr);gap:12px;padding-block:10px;border-bottom:1px solid var(--border)}
-.res dt{font-size:.82rem;font-weight:600;color:var(--muted)}
-.res dd{font-weight:500;min-width:0;font-size:.97rem}
-.res dd.big{font:700 1.16rem/1.25 var(--serif)}
-.res small{display:block;font-weight:400;font-size:.87rem;color:var(--muted);line-height:1.45;margin-top:3px}
-.chip{display:inline-block;font-size:.76rem;font-weight:700;padding:3px 8px;border:1.5px solid currentColor}
-.chip.ok{color:var(--ok)}.chip.warn{color:var(--warn)}.chip.bad{color:var(--bad)}
-.fine{font-size:.86rem;line-height:1.5;color:var(--muted)}
-.sec-svg text{font-family:var(--sans);font-weight:500;font-size:10.5px;fill:var(--text);paint-order:stroke;stroke:var(--offwhite);stroke-width:3px;stroke-linejoin:round}
-.sec-svg text.bare{stroke:none}.sec-svg text.b{font-weight:700}.sec-svg text.w{fill:var(--water)}.sec-svg text.ac{fill:var(--bronze-text);font-weight:700}
-.sec-svg .h{fill:none;stroke:var(--hatch);stroke-width:1}.sec-svg .hd{fill:var(--hatch)}
-@media (max-width:920px){.explorer{grid-template-columns:minmax(0,1fr)}}
-
-/* Servicios */
-.areas{border-top:2px solid var(--slate-dark)}
-.areas details{border-bottom:1px solid var(--border)}
-.areas summary{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:14px;padding-block:17px;cursor:pointer;list-style:none;align-items:center}
-.areas summary::-webkit-details-marker{display:none}
-.areas summary small{display:block;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze-text);margin-bottom:2px}
-.areas summary b{font:700 1.08rem/1.3 var(--serif)}
-.sign{font-size:1.5rem;line-height:1;color:var(--bronze-text);transition:transform .15s}
-details[open]>summary .sign{transform:rotate(45deg)}
-.areas summary:hover b{color:var(--bronze-text)}
-.area-b{padding:0 0 22px;display:grid;gap:12px;max-width:62rem}
-.bul{display:grid;gap:8px}
-.bul li{padding-left:18px;position:relative}
-.bul li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px;background:var(--bronze-dark)}
-
-/* Bloques oscuros */
-.thesis{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.thesis-t{display:grid;gap:14px}
-.thesis-t p{color:var(--on-dark)}
-.stat{border:1px solid rgba(197,164,126,.45);background:rgba(255,255,255,.04);padding:26px;text-align:center;display:grid;gap:8px}
-.stat b{font:800 clamp(2.8rem,5.5vw,4.2rem)/1 var(--serif);background:var(--gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--bronze)}
-.stat strong{font:700 .98rem/1.3 var(--serif);color:var(--bronze-light)}
-.stat span{font-size:.88rem;color:var(--on-dark-2);line-height:1.45}
-@media (max-width:820px){.thesis{grid-template-columns:minmax(0,1fr)}}
-
-/* Experiencia */
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.case{display:grid;gap:10px;align-content:start;padding:clamp(20px,2.4vw,28px);background:var(--white);border:1px solid var(--border);border-top:3px solid var(--bronze-dark);min-width:0}
-.case h3{font:700 1.04rem/1.35 var(--serif)}
-.case p{font-size:.95rem;color:var(--muted)}
-.pills{display:flex;flex-wrap:wrap;gap:5px}
-.pill{font-size:.74rem;font-weight:600;padding:3px 8px;background:#E9E4DC;color:var(--slate-dark)}
-.dark .pill{background:rgba(197,164,126,.15);border:1px solid rgba(197,164,126,.4);color:var(--bronze-light)}
-@media (max-width:820px){.cases{grid-template-columns:minmax(0,1fr)}}
-
-/* Tabla */
-.table-box{overflow-x:auto;border-top:2px solid var(--slate-dark)}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
-th{font:700 .82rem var(--serif);letter-spacing:.05em;text-align:left;background:var(--slate-dark);color:var(--bronze-light);padding:11px 13px}
-td{vertical-align:top;padding:12px 13px;border-bottom:1px solid var(--border)}
-td:first-child{font-weight:700}
-tbody tr:nth-child(even) td{background:var(--offwhite)}
-
-/* Etapas */
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.steps li{display:grid;gap:7px;align-content:start;padding:17px 15px;background:var(--white);border:1px solid var(--border);border-top:3px solid var(--bronze-dark);min-width:0}
-.steps .n{font:800 1.5rem/1 var(--serif);color:var(--bronze-text)}
-.steps p{font-size:.92rem;color:var(--muted);line-height:1.5}
-@media (max-width:1040px){.steps{grid-template-columns:minmax(0,1fr)}}
-
-/* Configurador */
-.config{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,46px);align-items:start}
-.wizard{display:grid;gap:22px;min-width:0}
-.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.stepper button{background:none;border:0;border-top:4px solid var(--border);padding:7px 0 0;text-align:left;font:600 .78rem/1.25 var(--sans);color:var(--muted);cursor:pointer}
-.stepper button.done{border-top-color:var(--bronze)}
-.stepper button[aria-current=step]{border-top-color:var(--slate-dark);color:var(--text);font-weight:800}
-.pane{display:grid;gap:20px}
-.pane h3{font:700 1.45rem/1.25 var(--serif)}
-.wiz-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.view-house{position:sticky;top:90px;display:grid;gap:13px;min-width:0}
-.house-box{background:linear-gradient(#EEF3F4,#F7F6F4 75%);border:1px solid var(--border)}
-.house-box svg{display:block;width:100%;height:auto}
-.house-box text{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--text)}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
-.nums div{background:var(--white);padding:11px 13px;min-width:0}
-.nums dt{font-size:.76rem;font-weight:600;color:var(--muted);line-height:1.3}
-.nums dd{font:800 1.15rem/1.3 var(--sans)}
-.why{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(26px,5vw,64px);align-items:start}
-.why-list{display:grid;gap:18px}
-.why-list li{display:grid;gap:3px;padding-bottom:16px;border-bottom:1px solid var(--border)}
-.why-list p{font-size:.95rem;color:var(--muted)}
-@media (max-width:820px){.why{grid-template-columns:minmax(0,1fr)}}
-.extras-chips{display:flex;flex-wrap:wrap;gap:5px}
-.swatch span{display:flex;align-items:center;gap:9px}
-.swatch i{flex:none;width:24px;height:24px;border:1px solid rgba(0,0,0,.35)}
-.summary-card{padding:17px;background:var(--offwhite);border:1px solid var(--border);display:grid;gap:7px;font-size:.95rem}
-.summary-card b{font:700 1.02rem var(--serif)}
-.pane .send .btn.gold{background:var(--slate-dark);color:var(--white);border-color:var(--slate-dark)}
-.pane .send .btn.gold:hover{background:var(--bronze-dark);border-color:var(--bronze-dark)}
-@media (max-width:920px){.config{grid-template-columns:minmax(0,1fr)}.view-house{position:static;order:-1}}
-
-/* Pasos sencillos y preguntas */
-.plain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-.plain li{display:grid;gap:7px;align-content:start;min-width:0}
-.plain .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--slate-dark);color:var(--bronze-light);font:700 1rem var(--serif)}
-.plain p{font-size:.93rem;color:var(--muted);line-height:1.5}
-@media (max-width:1040px){.plain{grid-template-columns:minmax(0,1fr)}.plain li{grid-template-columns:38px minmax(0,1fr);column-gap:13px}.plain h3,.plain p{grid-column:2}.plain .n{grid-row:1/3}}
-.faq{max-width:52rem;border-top:2px solid var(--slate-dark)}
-.faq details{border-bottom:1px solid var(--border)}
-.faq summary{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:14px;align-items:center;padding-block:15px;font-weight:700;cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq p{padding-bottom:18px;color:var(--muted)}
-
-/* Equipo */
-.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.person{display:grid;gap:13px;align-content:start;padding:clamp(20px,2.4vw,28px);background:var(--white);border:1px solid var(--border);border-top:4px solid var(--slate-dark);min-width:0}
-.person-t{display:flex;gap:15px;align-items:center}
-.mono{flex:none;width:68px;height:68px;border-radius:50%;background:var(--slate-grad);border:2px solid var(--bronze);display:grid;place-items:center;font:700 1.25rem var(--serif);color:var(--bronze-light)}
-.person .role{font-size:.72rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--bronze-text)}
-.person h3{font:700 1.06rem/1.3 var(--serif)}
-.person .bul{font-size:.94rem;color:var(--muted)}
-.person a{font-weight:700;color:var(--bronze-text)}
-@media (max-width:820px){.team{grid-template-columns:minmax(0,1fr)}}
-.creds{display:flex;flex-wrap:wrap;gap:6px}
-
-/* Contacto */
-.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(26px,4vw,56px);align-items:center}
-.contact-t{display:grid;gap:14px}
-.contact-t p{color:var(--on-dark)}
-.channels{display:grid;gap:15px;padding:24px;border:1px solid rgba(197,164,126,.45);background:rgba(255,255,255,.04);min-width:0}
-.channels small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--bronze)}
-.channels a,.channels strong{font-weight:600;font-size:1.03rem;text-decoration:none;overflow-wrap:anywhere}
-.channels a:hover{color:var(--bronze-light);text-decoration:underline}
-.channels em{font-style:normal;font-size:.88rem;color:var(--on-dark-2);display:block}
-@media (max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
-.foot{background:var(--slate-dark);color:var(--on-dark-2);border-top:1px solid var(--bronze-dark);padding-block:20px;font-size:.84rem}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px}
-.foot a{color:var(--bronze-light)}
-</style>
+<title>PROTÁNDEM Ingeniería | Estructuras, geotecnia e infraestructura</title>
+<meta name="description" content="Geotecnia, estructuras, hidrología y obra bajo una misma dirección. Consultoría, proyecto ejecutivo y construcción llave en mano en toda la República Mexicana.">
+<link rel="canonical" href="https://www.protandem.mx/">
+<meta name="theme-color" content="#121417">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="PROTÁNDEM Ingeniería">
+<meta property="og:title" content="PROTÁNDEM Ingeniería | Estructuras, geotecnia e infraestructura"><meta property="og:description" content="Geotecnia, estructuras, hidrología y obra bajo una misma dirección. Consultoría, proyecto ejecutivo y construcción llave en mano en toda la República Mexicana."><meta property="og:url" content="https://www.protandem.mx/">
+<meta property="og:image" content="https://www.protandem.mx/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fuentes/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/sitio.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "PROTÁNDEM Ingeniería", "legalName": "PROTÁNDEM INGENIERÍA S.A.S. DE C.V.", "url": "https://www.protandem.mx", "email": "contacto@protandem.mx", "logo": "https://www.protandem.mx/apple-touch-icon.png", "image": "https://www.protandem.mx/img/og.jpg", "description": "Geotecnia, estructuras, hidrología y obra bajo una misma dirección. Consultoría, proyecto ejecutivo y construcción llave en mano en toda la República Mexicana.", "areaServed": {"@type": "Country", "name": "México"}, "telephone": ["+525530695845", "+525564484618"], "knowsAbout": ["Estudios de mecánica de suelos y rocas", "Diseño estructural avanzado", "Interacción suelo-estructura estática y dinámica", "Hidrología y modelación hidráulica", "Topografía y fotogrametría", "Diseño y coordinación", "Ejecución y gerencia de obra"]}</script>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" class="sec-svg"><defs>
-  <pattern id="pFill" width="22" height="22" patternUnits="userSpaceOnUse"><path class="h" d="M2 6l6 5M14 4l-3 7M6 18l7-2M18 13l2 6"/></pattern>
-  <pattern id="pCrust" width="18" height="12" patternUnits="userSpaceOnUse"><path class="h" d="M1 3h6M10 9h6"/><circle class="hd" cx="13" cy="3" r="1"/><circle class="hd" cx="4" cy="9" r="1"/></pattern>
-  <pattern id="pClay" width="24" height="12" patternUnits="userSpaceOnUse"><path class="h" d="M1 3h10M13 9h10"/></pattern>
-  <pattern id="pSand" width="12" height="12" patternUnits="userSpaceOnUse"><circle class="hd" cx="3" cy="3" r="1.1"/><circle class="hd" cx="9" cy="9" r="1.1"/></pattern>
-  <pattern id="pTuff" width="20" height="14" patternUnits="userSpaceOnUse"><path class="h" d="M2 11l5-7M12 11l5-7"/><circle class="hd" cx="9" cy="10" r="1"/></pattern>
-  <pattern id="pRock" width="28" height="18" patternUnits="userSpaceOnUse"><path class="h" d="M0 9h28M7 0v9M21 9v9"/></pattern>
-</defs></svg>
-
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Protándem Ingeniería, inicio">
-      <span class="iso" aria-hidden="true">P</span>
+    <a class="brand" href="index.html" aria-label="Protándem Ingeniería, inicio">
+      <img src="img/isotipo_84.webp" width="42" height="42" alt="">
       <span class="wordmark"><b>PROTÁNDEM</b><span>INGENIERÍA</span></span>
     </a>
-    <nav class="routes" aria-label="Elige tu camino">
-      <a href="#proyecto" data-route="proyecto">Empresas</a>
-      <a href="#casa" data-route="casa">Mi casa</a>
+    <nav aria-label="Principal">
+      <button class="hamb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
+      <ul class="nav" id="menu">
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="firma.html">La firma</a></li>
+        <li><button type="button" aria-expanded="false">Servicios <span class="chev"></span></button><div class="sub"><a href="servicios.html"><i>→</i>Todas las áreas<small>Siete disciplinas, una sola dirección</small></a><a href="servicios.html#area-1"><i>01</i>Mecánica de suelos y rocas</a><a href="servicios.html#area-2"><i>02</i>Diseño estructural</a><a href="servicios.html#area-3"><i>03</i>Interacción suelo-estructura</a><a href="servicios.html#area-4"><i>04</i>Hidrología e hidráulica</a><a href="servicios.html#area-5"><i>05</i>Topografía y geomática</a><a href="servicios.html#area-6"><i>06</i>Instalaciones</a><a href="servicios.html#area-7"><i>07</i>Ejecución de obra</a></div></li>
+        <li><a href="experiencia.html">Experiencia</a></li>
+        <li><button type="button" aria-expanded="false">Herramientas <span class="chev"></span></button><div class="sub"><a href="proyecto.html#ficha"><i>01</i>Ficha de proyecto<small>Arma el alcance sugerido de tu obra en dos minutos</small></a><a href="proyecto.html#explorador"><i>02</i>Explorador de cimentaciones<small>Una primera lectura según el suelo y los niveles</small></a><a href="casa.html"><i>03</i>Diseña tu casa<small>Cinco preguntas y un dibujo que cambia contigo</small></a></div></li>
+        <li class="cta"><a href="contacto.html">Contacto</a></li>
+      </ul>
     </nav>
   </div>
 </header>
-
-<main>
-
-<!-- ============ INICIO ============ -->
-<section class="hero dark" data-show="inicio">
+<main id="contenido">
+<section class="hero">
+  <canvas id="escena" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-t">
-      <p class="pillars">ESTRUCTURAS &nbsp;|&nbsp; GEOTECNIA &nbsp;|&nbsp; INFRAESTRUCTURA</p>
-      <h1>¿Qué vas a construir?</h1>
-      <p class="lede">Elige la opción que más se parezca a tu caso y te llevamos por el camino correcto.</p>
+      <p class="eyebrow">Estructuras &nbsp;|&nbsp; Geotecnia &nbsp;|&nbsp; Infraestructura</p>
+      <h1>Ingeniería en <span class="oro">tándem</span>, del subsuelo a la estructura</h1>
+      <p class="lede">Proyecto ejecutivo y obra civil de principio a fin bajo una misma dirección: menos interferencias entre disciplinas y menos sobrecosto por sobredimensionamiento.</p>
+      <div class="row"><a class="btn gold" href="proyecto.html">Arma la ficha de tu proyecto <span class="fl">→</span></a><a class="btn ghost" href="firma.html">Conoce la firma</a></div>
     </div>
-    <div class="doors">
-      <a class="door" href="#proyecto">
-        <svg viewBox="0 0 420 170" aria-hidden="true" fill="none" stroke="#C5A47E" stroke-width="1.5">
-          <path d="M0 112h420" stroke-width="2"/>
-          <path d="M150 112V14h120v98M150 30h120M150 46h120M150 62h120M150 78h120M150 94h120M174 14v98M198 14v98M222 14v98M246 14v98"/>
-          <path d="M146 112h128v14H146zM156 126v38M180 126v38M204 126v38M228 126v38M252 126v38M264 126v38" stroke="#E2C9A6"/>
-          <path d="M20 134h120M280 134h120M40 150h90M290 150h110" stroke-dasharray="10 8" opacity=".55"/>
-        </svg>
-        <span class="who">Constructoras, inmobiliarias y desarrolladores</span>
-        <h2>Tengo un proyecto en puerta</h2>
-        <p>Ya sabes la ubicación, el tamaño o el tipo de obra. Arma tu ficha técnica en dos minutos.</p>
-        <ul><li>Alcance sugerido según la etapa de tu proyecto</li><li>Explorador de cimentaciones</li><li>Experiencia, software y normas</li></ul>
-        <span class="go">Armar la ficha de mi proyecto →</span>
-      </a>
-      <a class="door" href="#casa">
-        <svg viewBox="0 0 420 170" aria-hidden="true" fill="none" stroke="#C5A47E" stroke-width="1.5">
-          <path d="M0 122h420" stroke-width="2"/>
-          <path d="M120 122V62h180v60M108 62l102-44 102 44" stroke-linejoin="round"/>
-          <path d="M140 80h34v24h-34zM246 80h34v24h-34zM194 122V84h32v38"/>
-          <path d="M70 122V96M70 96c-15-4-15-27 0-31 15 4 15 27 0 31zM350 122V100M350 100c-13-4-13-23 0-27 13 4 13 23 0 27z"/>
-          <path d="M116 122h188v10H116z" stroke="#E2C9A6"/>
-          <path d="M20 146h90M310 146h90M140 156h140" stroke-dasharray="10 8" opacity=".55"/>
-        </svg>
-        <span class="who">Familias y personas sin conocimientos de ingeniería</span>
-        <h2>Quiero construir mi casa</h2>
-        <p>No necesitas saber de planos ni de ingeniería. Elige lo que quieres y mira cómo va quedando.</p>
-        <ul><li>Recámaras, baños, estilo y fachada a tu gusto</li><li>Un dibujo de tu casa que cambia con cada opción</li><li>Lo revisas con un ingeniero, sin compromiso</li></ul>
-        <span class="go">Empezar a diseñar mi casa →</span>
-      </a>
-    </div>
+    <div class="hero-arte"><div class="medalla-caja" aria-hidden="true"><div class="medalla"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="metal"></b><b class="brillo"></b></div></div></div>
+  </div>
+  <a class="bajar" href="#tandem">Descubre</a>
+</section>
+
+<section class="sec filo" id="tandem">
+  <div class="wrap">
+    <div class="head ver"><p class="eyebrow">El efecto tándem</p><h2>El efecto tándem: ~10 % de ahorro global y el fin del “factor miedo”</h2><div class="rule"></div><p class="lede">El <b>“factor miedo”</b> nace de la incertidumbre técnica: ante la duda, se sobredimensiona, y el cliente paga acero y concreto de más. En PROTÁNDEM lo sustituimos por <b>modelado numérico, pruebas reales de campo y laboratorio e interacción suelo-estructura acoplada</b>. Geotecnista y estructurista diseñan sobre el mismo modelo, desde el estudio preliminar hasta la obra y la asistencia posterior.</p></div>
+    <div class="indic"><div class="ver" style="--i:0"><b class="oro">~10 %</b><span>Ahorro global estimado en proyecto y obra</span></div><div class="ver" style="--i:1"><b class="oro">SIN FACTOR MIEDO</b><span>Modelado numérico y datos reales, no sobredimensionamiento</span></div><div class="ver" style="--i:2"><b class="oro">UN SOLO TÁNDEM</b><span>Geotecnia + estructuras + obra, una sola dirección</span></div></div>
+    <p class="fino ver">~10 %: estimación de referencia de la firma; el resultado depende del alcance y las condiciones de cada proyecto y no constituye una garantía. La optimización nunca reduce los factores de seguridad que exige la normativa.</p>
   </div>
 </section>
 
-<section class="sect" data-show="inicio">
+<section class="sec media">
   <div class="wrap">
-    <div class="why">
-      <div class="head">
-        <p class="eyebrow">Por qué Protándem</p>
-        <h2>Geotecnia, estructuras y obra bajo un mismo tándem</h2>
-        <div class="rule"></div>
-        <p class="lede muted">Cuando el suelo, el cálculo y la construcción se contratan por separado aparecen contradicciones en planos, sobrecostos e indefiniciones en obra. Nosotros acompañamos cada proyecto desde la exploración del terreno hasta la asistencia posterior a la entrega.</p>
-      </div>
-      <ul class="why-list">
-        <li><h3>Cero choques entre disciplinas</h3><p>El geotecnista y el estructurista diseñan sobre el mismo modelo de interacción suelo-estructura.</p></li>
-        <li><h3>Trato directo con los especialistas</h3><p>Hablas con los responsables del diseño, la optimización económica y la ejecución en obra.</p></li>
-        <li><h3>Presencia en todo el país</h3><p>Desplazamos brigadas y directores de área a cualquier punto de México.</p></li>
-      </ul>
-    </div>
+    <div class="head ver"><p class="eyebrow">¿Qué vas a construir?</p><h2>Dos caminos, el mismo equipo de especialistas</h2></div>
+    <div class="puertas"><a class="puerta tilt ver" style="--i:0" href="proyecto.html"><img src="img/perforadora_via.webp" srcset="img/perforadora_via_m.webp 640w, img/perforadora_via.webp 640w" sizes="(max-width:760px) 100vw, 50vw" width="640" height="1230" alt="" loading="lazy" decoding="async"><span class="ilu">Imagen ilustrativa</span><span class="who">Constructoras, inmobiliarias y desarrolladores</span><h3>Tengo un proyecto en puerta</h3><p>Ya conoces la ubicación, el tamaño o el tipo de obra. Arma tu ficha técnica y llévala a la mesa con un alcance sugerido.</p><span class="go">Armar la ficha de mi proyecto →</span></a><a class="puerta tilt ver" style="--i:1" href="casa.html"><img src="img/edificio_azul.webp" srcset="img/edificio_azul_m.webp 640w, img/edificio_azul.webp 1085w" sizes="(max-width:760px) 100vw, 50vw" width="1085" height="757" alt="" class="inv" loading="lazy" decoding="async"><span class="ilu">Imagen ilustrativa</span><span class="who">Familias y personas sin conocimientos de ingeniería</span><h3>Quiero construir mi casa</h3><p>No necesitas saber de planos. Elige lo que quieres, mira cómo va quedando y revísalo con un ingeniero, sin compromiso.</p><span class="go">Empezar a diseñar mi casa →</span></a></div>
   </div>
 </section>
 
-<!-- ============ EMPRESAS ============ -->
-<section class="intro dark" data-show="proyecto">
+<section class="sec">
   <div class="wrap">
-    <p class="eyebrow">Constructoras, inmobiliarias y desarrolladores</p>
-    <h1>Tu proyecto, sin choques entre disciplinas</h1>
-    <p class="lede">Describe tu obra y obtén un alcance sugerido para llevar a la mesa técnica. Consultoría, proyecto ejecutivo y obra llave en mano en toda la República Mexicana.</p>
-  </div>
-</section>
-<nav class="subnav" data-show="proyecto" aria-label="Secciones para empresas">
-  <div class="wrap"><ul>
-    <li><a href="#ficha">Ficha de proyecto</a></li><li><a href="#explorador">Explorador</a></li><li><a href="#factor">Factor miedo</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#capacidad">Capacidad técnica</a></li><li><a href="#metodo">Metodología</a></li><li><a href="#equipo">Dirección</a></li>
-  </ul></div>
-</nav>
-
-<section class="sect" id="ficha" data-show="proyecto">
-  <div class="wrap">
-    <div class="head">
-      <h2>Ficha de proyecto</h2>
-      <p class="muted">El alcance se actualiza con cada respuesta. Puedes marcar o quitar lo que quieras.</p>
-    </div>
-    <div class="brief">
-      <form class="brief-form" id="briefForm" novalidate>
-        <fieldset>
-          <legend>Tipo de obra</legend>
-          <div class="opts" id="pType" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"></div>
-        </fieldset>
-        <fieldset>
-          <legend>¿En qué etapa está?</legend>
-          <div class="opts" id="pStage" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
-        </fieldset>
-        <div class="grid-f">
-          <div class="full"><label class="lbl" for="pLoc">Ubicación<span class="help">Ciudad, municipio o colonia</span></label><input type="text" id="pLoc" placeholder="Por ejemplo: Tlalnepantla, Estado de México"></div>
-          <div><label class="lbl" for="pArea">Superficie de construcción (m²)</label><input type="number" id="pArea" min="0" step="50" value="4500"></div>
-          <div><label class="lbl" for="pLand">Superficie del predio (m²)</label><input type="number" id="pLand" min="0" step="50" value="1200"></div>
-          <div data-vertical><label class="lbl" for="pLevels">Niveles sobre terreno</label><input type="number" id="pLevels" min="1" max="80" value="8"></div>
-          <div data-vertical><label class="lbl" for="pBase">Sótanos</label><input type="number" id="pBase" min="0" max="12" value="2"></div>
-          <div class="full"><label class="lbl" for="pNote">Algo más que debamos saber <span class="help" style="display:inline">(opcional)</span></label><textarea id="pNote" rows="3" placeholder="Fechas, colindancias, problemas detectados, licitación…"></textarea></div>
-        </div>
-      </form>
-      <aside class="panel" aria-live="polite">
-        <div>
-          <h3>Alcance sugerido</h3>
-          <p class="sum" id="pSum"></p>
-        </div>
-        <div class="svc" id="pSvc"></div>
-        <p class="note" id="pNext"></p>
-        <div class="send">
-          <div class="grid-f">
-            <div><label class="lbl" for="pName">Tu nombre</label><input type="text" id="pName" autocomplete="name"></div>
-            <div><label class="lbl" for="pCo">Empresa</label><input type="text" id="pCo" autocomplete="organization"></div>
-            <div class="full"><label class="lbl" for="pContact">Teléfono o correo</label><input type="text" id="pContact" autocomplete="email"></div>
-          </div>
-          <p class="err" id="pErr" role="alert"></p>
-          <div class="btns">
-            <a class="btn gold" id="pMail" href="#">Enviar por correo</a>
-            <a class="btn gold" id="pWa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-          </div>
-          <button class="copy" type="button" id="pCopy">Copiar la ficha</button>
-          <p class="status" id="pStatus" role="status"></p>
-        </div>
-      </aside>
-    </div>
+    <div class="head ver"><p class="eyebrow">Por qué en tándem</p><h2>Cuando las disciplinas se contratan por separado, alguien paga la descoordinación</h2></div>
+    <div class="compara"><div class="ver"><h3>Esquema fragmentado</h3><ul class="lista"><li>Topografía, suelos, cálculo e instalaciones en empresas aisladas</li><li>Contradicciones en planos e indefiniciones en obra</li><li>Cada disciplina se cubre con su propio margen</li></ul></div><div class="vs" aria-hidden="true">VS</div><div class="ver"><h3>Efecto tándem</h3><ul class="lista"><li>Una sola dirección técnica y un solo interlocutor</li><li>Geotecnia y estructuras sobre el mismo modelo</li><li>Decisiones respaldadas por análisis y datos de sitio</li></ul></div></div>
+    <p class="sello ver">Quitamos el sobredimensionamiento, no la seguridad: cada diseño cumple con la normativa aplicable.</p>
   </div>
 </section>
 
-<section class="sect alt" id="explorador" data-show="proyecto">
+<section class="sec media">
   <div class="wrap">
-    <div class="head">
-      <h2>Explorador de cimentaciones</h2>
-      <p class="muted">El mismo edificio pide otra cimentación según el suelo. Cambia la zona y los niveles para ver una primera lectura con perfiles tipo de la Ciudad de México.</p>
-    </div>
-    <div class="explorer">
-      <div class="ex-draw"><svg class="sec-svg" id="exSvg" role="img"></svg></div>
-      <div class="ex-panel">
-        <fieldset>
-          <legend>Zona geotécnica</legend>
-          <div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-            <label class="opt"><input type="radio" name="zone" id="z-lomas" value="lomas"><span>Lomas<small>Zona I</small></span></label>
-            <label class="opt"><input type="radio" name="zone" id="z-trans" value="trans"><span>Transición<small>Zona II</small></span></label>
-            <label class="opt"><input type="radio" name="zone" id="z-lac" value="lac" checked><span>Lacustre<small>Zona III</small></span></label>
-          </div>
-        </fieldset>
-        <div>
-          <div class="slide-h"><label class="lbl" for="lv">Niveles sobre terreno</label><output id="lvOut" for="lv">12</output></div>
-          <input type="range" id="lv" min="1" max="25" step="1" value="12">
-        </div>
-        <dl class="res" aria-live="polite">
-          <div><dt>Cimentación probable</dt><dd class="big" id="rFound"></dd></div>
-          <div><dt>Qué revisar</dt><dd id="rNote"></dd></div>
-          <div><dt>Periodos</dt><dd id="rPer"></dd></div>
-          <div><dt>Exploración sugerida</dt><dd id="rExp"></dd></div>
-        </dl>
-        <p class="fine">Herramienta ilustrativa con perfiles y reglas simplificadas. No sustituye un estudio de mecánica de suelos ni un diseño firmado. El periodo del edificio usa la regla práctica T ≈ 0.1 N.</p>
-      </div>
-    </div>
+    <div class="head ver"><p class="eyebrow">Líneas de negocio</p><h2>Siete áreas, un solo equipo directivo</h2></div>
+    <div class="areas"><a class="area ver" style="--i:0" href="servicios.html#area-1"><span class="n">01</span><h3>Mecánica de suelos y rocas</h3><p>Exploración (SPT, presiómetros), laboratorio, taludes, excavaciones, sostenimiento, túneles y cimentaciones superficiales y profundas.</p></a><a class="area ver" style="--i:1" href="servicios.html#area-2"><span class="n">02</span><h3>Diseño estructural</h3><p>Análisis estático y modal espectral en concreto y acero: derivas, torsión, segundo orden, diseño por capacidad y conexiones.</p></a><a class="area ver" style="--i:2" href="servicios.html#area-3"><span class="n">03</span><h3>Interacción suelo-estructura</h3><p>Rigideces reales del terreno (resortes p-y, t-z, Q-z y elementos finitos) acopladas a la superestructura.</p></a><a class="area ver" style="--i:3" href="servicios.html#area-4"><span class="n">04</span><h3>Hidrología e hidráulica</h3><p>Cuencas, simulación 2D de inundaciones, obras de drenaje transversal, puentes cajón y mitigación de riesgo.</p></a><a class="area ver" style="--i:0" href="servicios.html#area-5"><span class="n">05</span><h3>Topografía y geomática</h3><p>Estación total, GPS/GNSS, fotogrametría con drones, modelos de elevación y cartografía en QGIS y Civil 3D.</p></a><a class="area ver" style="--i:1" href="servicios.html#area-6"><span class="n">06</span><h3>Instalaciones</h3><p>Redes hidrosanitarias compatibilizadas en BIM con la estructura y la cimentación, planos as-built y catálogos.</p></a><a class="area ver" style="--i:2" href="servicios.html#area-7"><span class="n">07</span><h3>Ejecución de obra</h3><p>Construcción integral, precios unitarios, programación, supervisión especializada y asistencia posterior.</p></a><a class="area todas ver" style="--i:3" href="servicios.html"><h3>Ver las siete áreas en detalle →</h3><p>Alcances, entregables y normativa de cada disciplina.</p></a></div>
   </div>
 </section>
 
-<section class="sect dark" id="factor" data-show="proyecto inicio">
+<section class="sec">
   <div class="wrap">
-    <div class="thesis">
-      <div class="thesis-t">
-        <p class="eyebrow">Ventaja competitiva diferenciadora</p>
-        <h2>Erradicamos el “factor miedo” en la ingeniería</h2>
-        <p>Es común encontrar estructuras y cimentaciones sobredimensionadas con el pretexto de la seguridad. Ese factor miedo nace de la incertidumbre técnica.</p>
-        <p>Respaldamos cada decisión con modelado numérico avanzado y pruebas reales de campo y laboratorio. El resultado son estructuras seguras, resilientes y libres de acero o concreto innecesario.</p>
-      </div>
-      <div class="stat"><b>~10%</b><strong>Reducción en el costo global del proyecto</strong><span>En el proyecto ejecutivo y en los volúmenes de obra, al unificar las disciplinas bajo un mismo techo directivo.</span><span>~10 %: estimación de referencia de la firma; el resultado depende del alcance y las condiciones de cada proyecto y no constituye una garantía. La optimización nunca reduce los factores de seguridad que exige la normativa.</span></div>
-    </div>
+    <div class="head ver"><p class="eyebrow">Campo, modelos y obra</p><h2>El tipo de trabajo que dominamos</h2>
+      <p class="muted">Imágenes ilustrativas del trabajo de campo y de modelado de nuestros directores. No se vinculan con ningún proyecto, cliente ni ubicación.</p></div>
   </div>
+  <div class="cinta" aria-label="Imágenes ilustrativas"><ul><li><figure class="foto modelo"><span class="ilu">Imagen ilustrativa</span><img src="img/estacion.webp" srcset="img/estacion_m.webp 640w, img/estacion.webp 1280w" sizes="360px" width="1280" height="627" alt="Modelo tridimensional de una estación elevada con su cubierta y accesos" loading="lazy" decoding="async"><figcaption>Modelo BIM de una estación elevada</figcaption></figure></li><li><figure class="foto"><span class="ilu">Imagen ilustrativa</span><img src="img/perforadora_via.webp" srcset="img/perforadora_via_m.webp 640w, img/perforadora_via.webp 640w" sizes="360px" width="640" height="1230" alt="Perforadora de pilas junto a una vía férrea; un ingeniero camina sobre el balasto" loading="lazy" decoding="async"><figcaption>Perforación para cimentación profunda</figcaption></figure></li><li><figure class="foto modelo"><span class="ilu">Imagen ilustrativa</span><img src="img/pasarelas_solido.webp" srcset="img/pasarelas_solido_m.webp 640w, img/pasarelas_solido.webp 857w" sizes="360px" width="857" height="816" alt="Modelo de pasarelas sobre pilas, con resortes que representan al suelo" loading="lazy" decoding="async"><figcaption>Pasarelas con resortes de suelo</figcaption></figure></li><li><figure class="foto modelo"><span class="ilu">Imagen ilustrativa</span><img src="img/modelo_terreno.webp" srcset="img/modelo_terreno_m.webp 640w, img/modelo_terreno.webp 1145w" sizes="360px" width="1145" height="693" alt="Modelo tridimensional de un terreno estratificado, mallado con elementos finitos" loading="lazy" decoding="async"><figcaption>Malla de elementos finitos del terreno</figcaption></figure></li><li><figure class="foto"><span class="ilu">Imagen ilustrativa</span><img src="img/talud.webp" srcset="img/talud_m.webp 640w, img/talud.webp 720w" sizes="360px" width="720" height="780" alt="Ingeniero de espaldas, en la corona de un talud, observa el desnivel hasta la calle" loading="lazy" decoding="async"><figcaption>Análisis de un talud desde su corona</figcaption></figure></li><li><figure class="foto modelo"><span class="ilu">Imagen ilustrativa</span><img src="img/edificio_pasarela.webp" srcset="img/edificio_pasarela_m.webp 640w, img/edificio_pasarela.webp 1280w" sizes="360px" width="1280" height="769" alt="Modelo de un edificio de concreto unido a una pasarela metálica, ambos sobre pilas" loading="lazy" decoding="async"><figcaption>Edificio y pasarela sobre pilas</figcaption></figure></li><li><figure class="foto"><span class="ilu">Imagen ilustrativa</span><img src="img/conglomerado.webp" srcset="img/conglomerado_m.webp 640w, img/conglomerado.webp 1400w" sizes="360px" width="1400" height="844" alt="Corte de terreno que deja ver un conglomerado de boleos y gravas" loading="lazy" decoding="async"><figcaption>Caracterización de un conglomerado</figcaption></figure></li><li><figure class="foto modelo"><span class="ilu">Imagen ilustrativa</span><img src="img/armadura.webp" srcset="img/armadura_m.webp 640w, img/armadura.webp 1400w" sizes="360px" width="1400" height="393" alt="Modelo de una armadura metálica con rampas de acceso" loading="lazy" decoding="async"><figcaption>Armadura de pasarela en elevación</figcaption></figure></li><li aria-hidden="true"><figure class="foto modelo"><span class="ilu">Imagen ilustrativa</span><img src="img/estacion.webp" srcset="img/estacion_m.webp 640w, img/estacion.webp 1280w" sizes="360px" width="1280" height="627" alt="Modelo tridimensional de una estación elevada con su cubierta y accesos" loading="lazy" decoding="async"><figcaption>Modelo BIM de una estación elevada</figcaption></figure></li><li aria-hidden="true"><figure class="foto"><span class="ilu">Imagen ilustrativa</span><img src="img/perforadora_via.webp" srcset="img/perforadora_via_m.webp 640w, img/perforadora_via.webp 640w" sizes="360px" width="640" height="1230" alt="Perforadora de pilas junto a una vía férrea; un ingeniero camina sobre el balasto" loading="lazy" decoding="async"><figcaption>Perforación para cimentación profunda</figcaption></figure></li><li aria-hidden="true"><figure class="foto modelo"><span class="ilu">Imagen ilustrativa</span><img src="img/pasarelas_solido.webp" srcset="img/pasarelas_solido_m.webp 640w, img/pasarelas_solido.webp 857w" sizes="360px" width="857" height="816" alt="Modelo de pasarelas sobre pilas, con resortes que representan al suelo" loading="lazy" decoding="async"><figcaption>Pasarelas con resortes de suelo</figcaption></figure></li><li aria-hidden="true"><figure class="foto modelo"><span class="ilu">Imagen ilustrativa</span><img src="img/modelo_terreno.webp" srcset="img/modelo_terreno_m.webp 640w, img/modelo_terreno.webp 1145w" sizes="360px" width="1145" height="693" alt="Modelo tridimensional de un terreno estratificado, mallado con elementos finitos" loading="lazy" decoding="async"><figcaption>Malla de elementos finitos del terreno</figcaption></figure></li><li aria-hidden="true"><figure class="foto"><span class="ilu">Imagen ilustrativa</span><img src="img/talud.webp" srcset="img/talud_m.webp 640w, img/talud.webp 720w" sizes="360px" width="720" height="780" alt="Ingeniero de espaldas, en la corona de un talud, observa el desnivel hasta la calle" loading="lazy" decoding="async"><figcaption>Análisis de un talud desde su corona</figcaption></figure></li><li aria-hidden="true"><figure class="foto modelo"><span class="ilu">Imagen ilustrativa</span><img src="img/edificio_pasarela.webp" srcset="img/edificio_pasarela_m.webp 640w, img/edificio_pasarela.webp 1280w" sizes="360px" width="1280" height="769" alt="Modelo de un edificio de concreto unido a una pasarela metálica, ambos sobre pilas" loading="lazy" decoding="async"><figcaption>Edificio y pasarela sobre pilas</figcaption></figure></li><li aria-hidden="true"><figure class="foto"><span class="ilu">Imagen ilustrativa</span><img src="img/conglomerado.webp" srcset="img/conglomerado_m.webp 640w, img/conglomerado.webp 1400w" sizes="360px" width="1400" height="844" alt="Corte de terreno que deja ver un conglomerado de boleos y gravas" loading="lazy" decoding="async"><figcaption>Caracterización de un conglomerado</figcaption></figure></li><li aria-hidden="true"><figure class="foto modelo"><span class="ilu">Imagen ilustrativa</span><img src="img/armadura.webp" srcset="img/armadura_m.webp 640w, img/armadura.webp 1400w" sizes="360px" width="1400" height="393" alt="Modelo de una armadura metálica con rampas de acceso" loading="lazy" decoding="async"><figcaption>Armadura de pasarela en elevación</figcaption></figure></li></ul></div>
+  <div class="wrap"><div class="row ver"><a class="btn ghost" href="experiencia.html#galeria">Abrir la galería <span class="fl">→</span></a><a class="enlace" href="experiencia.html">Trayectoria de los directores</a></div></div>
 </section>
 
-<section class="sect" id="servicios" data-show="proyecto">
+<section class="sec media">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">Líneas de negocio</p><h2>Siete áreas, un solo equipo directivo</h2></div>
-    <div class="areas" id="areas"></div>
+    <div class="head ver"><p class="eyebrow">Quién te atiende</p><h2>Tratas directamente con los especialistas</h2>
+      <p class="muted">Los socios fundadores dirigen la empresa y responden por el diseño, la optimización económica y la ejecución en obra.</p></div>
+    <div class="equipo"><article class="persona ver" style="--i:0">
+          <div class="retrato"><img src="img/retrato_alan.webp" srcset="img/retrato_alan_m.webp 640w, img/retrato_alan.webp 543w" sizes="220px" width="543" height="679" alt="Retrato de Ing. Alan Jared Gris Medina" loading="lazy" decoding="async"></div>
+          <div class="persona-t"><p class="cargo">Director de Geotecnia e Infraestructura</p><h3>Ing. Alan Jared Gris Medina</h3><p class="fino">Ingeniero Civil Titulado, UNAM FES Acatlán</p>
+          <p>Ingeniero civil geotecnista con experiencia en cimentaciones profundas y coordinación de campañas masivas de exploración para proyectos ferroviarios. Modelado numérico, caracterización de geomateriales complejos e interacción suelo-estructura.</p><a class="tel" href="tel:+525530695845">(+52) 55 3069 5845</a></div>
+        </article><article class="persona ver" style="--i:1">
+          <div class="retrato"><img src="img/retrato_victor.webp" srcset="img/retrato_victor_m.webp 640w, img/retrato_victor.webp 540w" sizes="220px" width="540" height="675" alt="Retrato de Ing. Víctor Hugo Adrián Rosales Magaña" loading="lazy" decoding="async"></div>
+          <div class="persona-t"><p class="cargo">Director de Estructuras e Hidrología</p><h3>Ing. Víctor Hugo Adrián Rosales Magaña</h3><p class="fino">Ingeniero Civil Titulado, UNAM FES Acatlán · Promedio 9.66</p>
+          <p>Ingeniero civil titulado con experiencia en análisis y diseño de estructuras de concreto y acero para infraestructura de transporte y vivienda, con enfoque en análisis sísmico, conexiones y documentación técnica, además de modelación hidrológica e hidráulica.</p><a class="tel" href="tel:+525564484618">(+52) 55 6448 4618</a></div>
+        </article></div>
+    <div class="row ver"><a class="enlace" href="firma.html#direccion">Ver el perfil completo de la dirección</a></div>
   </div>
 </section>
-
-<section class="sect alt" id="experiencia" data-show="proyecto">
+<section class="cierre">
   <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Respaldo técnico en proyectos de gran escala</p>
-      <h2>Experiencia destacada de nuestros directores</h2>
-      <p class="muted">Experiencia profesional individual de los directores, adquirida en empleos y encargos anteriores o vigentes. No constituye obra contratada por PROTÁNDEM ni implica relación comercial o respaldo de las firmas en las que se desarrolló.</p>
-    </div>
-    <div class="cases">
-      <article class="case"><p class="eyebrow">Experiencia de Alan Gris</p><h3>Transporte ferroviario</h3><p>Programas de exploración y coordinación en sitio de 400 sondeos (SPT y presiómetros) con 24 brigadas. Pilas coladas in situ con LPILE y SHAFT, pruebas de carga simuladas en PLAXIS 3D, geotecnia forense e interacción suelo-estructura en puentes, y automatización en Python para puentes cajón y ODTs.</p><div class="pills"><span class="pill">PLAXIS 2D/3D</span><span class="pill">LPILE / SHAFT</span><span class="pill">400 sondeos</span><span class="pill">AASHTO LRFD 2024</span></div></article>
-      <article class="case"><p class="eyebrow">Experiencia de Víctor Rosales</p><h3>Transporte masivo urbano</h3><p>Modelos en SAP2000 y ETABS de estaciones, edículos y pasarelas en concreto reforzado y acero; análisis estático y modal espectral, derivas y efectos de segundo orden. Interacción suelo-estructura con resortes a compresión y conexiones, placas base y anclajes en IDEA StatiCa y RAM Connection.</p><div class="pills"><span class="pill">SAP2000 / ETABS</span><span class="pill">IDEA StatiCa</span><span class="pill">RAM Connection</span><span class="pill">NTC / CFE / AISC / ACI</span></div></article>
-      <article class="case"><p class="eyebrow">Experiencia de Alan Gris</p><h3>Cimentaciones y edificación</h3><p>Pilotes colados in situ a través de 19 m de relleno sanitario, con NTC 2023. Edificio de 6 niveles en ETABS y zapatas optimizadas con curvas costo-resistencia a partir de exploración directa.</p><div class="pills"><span class="pill">NTC 2023</span><span class="pill">Control de asentamientos</span><span class="pill">ETABS</span><span class="pill">Costo-resistencia</span></div></article>
-      <article class="case"><p class="eyebrow">Experiencia de Víctor Rosales</p><h3>Minería e hidrología urbana</h3><p>Levantamientos con drones, estación total y GPS, y ensayes triaxiales en operación minera. Colaboración en un artículo de <i>Urban Water Journal</i> sobre inundaciones urbanas: hidrología en QGIS y modelos en Iber y HEC-RAS.</p><div class="pills"><span class="pill">Drones</span><span class="pill">Triaxiales</span><span class="pill">Iber 2D / HEC-RAS</span><span class="pill">Urban Water Journal</span></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="sect" id="capacidad" data-show="proyecto">
-  <div class="wrap">
-    <div class="head"><p class="eyebrow">Músculo técnico</p><h2>Software especializado y marco normativo</h2><p class="muted">Memorias en LaTeX y planos en AutoCAD y Revit, listos para revisión de Corresponsables en Seguridad Estructural, Directores Responsables de Obra y dependencias.</p></div>
-    <div class="table-box"><table>
-      <thead><tr><th scope="col">Disciplina</th><th scope="col">Herramientas</th><th scope="col">Códigos y normas</th></tr></thead>
-      <tbody>
-        <tr><td>Geotecnia, túneles y cimentaciones</td><td>PLAXIS 2D y 3D, LPILE, SHAFT, GeoStudio (Slope/W, Seep/W), automatización en Python</td><td>NTC-CDMX 2023 (Cimentaciones), Manual de Obras Civiles CFE, AASHTO LRFD (2024), normas ASTM</td></tr>
-        <tr><td>Ingeniería estructural y conexiones</td><td>SAP2000, ETABS, IDEA StatiCa, RAM Connection, Revit Structure</td><td>NTC-CDMX 2023 (Sismo, Concreto, Acero), MOC-CFE, ACI 318, AISC 360 / 341</td></tr>
-        <tr><td>Hidrología, hidráulica y geomática</td><td>Iber, HEC-RAS, EPANET, QGIS, Civil 3D, fotogrametría con drones</td><td>Lineamientos CONAGUA, manuales de drenaje SCT/SICT, criterios de hidrología urbana</td></tr>
-        <tr><td>Documentación, costos y construcción</td><td>LaTeX / Overleaf, AutoCAD, Microsoft Project, precios unitarios</td><td>Ley de Obras Públicas y Servicios Relacionados, reglamentos locales, NOM-031-STPS</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-
-<section class="sect alt" id="metodo" data-show="proyecto">
-  <div class="wrap">
-    <div class="head"><p class="eyebrow">Protocolo de ejecución integral</p><h2>Metodología en cinco etapas</h2></div>
-    <ol class="steps">
-      <li><span class="n">01</span><h3>Diagnóstico y campo</h3><p>Visita técnica, topografía con dron, exploración geotécnica, laboratorio y estudio hidrológico.</p></li>
-      <li><span class="n">02</span><h3>Modelado en tándem</h3><p>Geotecnia y estructuras acopladas mediante interacción suelo-estructura.</p></li>
-      <li><span class="n">03</span><h3>Ingeniería de valor</h3><p>Curvas costo-resistencia, instalaciones sin interferencias BIM, memorias, planos, catálogo y presupuesto base.</p></li>
-      <li><span class="n">04</span><h3>Ejecución de obra</h3><p>Construcción llave en mano o supervisión especializada, con control de calidad y de programa.</p></li>
-      <li><span class="n">05</span><h3>Entrega y post-obra</h3><p>Cierre administrativo, planos As-Built, dictámenes y asistencia técnica continua.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ MI CASA ============ -->
-<section class="intro dark" data-show="casa">
-  <div class="wrap">
-    <p class="eyebrow">Para ti y tu familia</p>
-    <h1>Diseña la casa que quieres</h1>
-    <p class="lede">Responde cinco preguntas sencillas y mira cómo va tomando forma. No necesitas saber de ingeniería: de eso nos encargamos nosotros.</p>
-  </div>
-</section>
-
-<section class="sect" id="configurador" data-show="casa">
-  <div class="wrap">
-    <div class="config">
-      <div class="wizard">
-        <div class="stepper" id="stepper" role="group" aria-label="Pasos"></div>
-
-        <div class="pane" data-pane="0">
-          <h3>Empecemos por tu terreno</h3>
-          <fieldset><legend>¿Ya tienes terreno?</legend>
-            <div class="opts" id="hLot"></div>
-          </fieldset>
-          <div class="grid-f">
-            <div class="full"><label class="lbl" for="hLoc">¿Dónde sería?<span class="help">Ciudad o municipio. Si no lo sabes aún, déjalo en blanco.</span></label><input type="text" id="hLoc" placeholder="Por ejemplo: Toluca"></div>
-            <div class="full" id="hLandBox"><label class="lbl" for="hLand">¿Cuánto mide, aproximadamente?<span class="help">En metros cuadrados. Viene en tus escrituras o multiplica frente por fondo.</span></label><input type="number" id="hLand" min="0" step="10" value="200"></div>
-          </div>
-        </div>
-
-        <div class="pane" data-pane="1" hidden>
-          <h3>¿Cuántos espacios necesitas?</h3>
-          <fieldset><legend>Pisos de la casa</legend>
-            <div class="opts" id="hFloors" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
-          </fieldset>
-          <div id="hCounters"></div>
-        </div>
-
-        <div class="pane" data-pane="2" hidden>
-          <h3>¿Qué más te gustaría tener?</h3>
-          <p class="muted">Marca todo lo que te guste. Luego decidimos juntos qué conviene.</p>
-          <div class="opts" id="hExtras"></div>
-          <p class="note" id="hRoofNote" hidden>Un roof garden necesita azotea plana. Elige un estilo con techo plano en el siguiente paso o lo vemos contigo.</p>
-        </div>
-
-        <div class="pane" data-pane="3" hidden>
-          <h3>¿Cómo te imaginas que se vea?</h3>
-          <fieldset><legend>Estilo</legend><div class="opts" id="hStyle"></div></fieldset>
-          <fieldset><legend>Fachada</legend><div class="opts" id="hFacade"></div></fieldset>
-        </div>
-
-        <div class="pane" data-pane="4" hidden>
-          <h3>Último paso: envíanos tu idea</h3>
-          <div class="grid-f">
-            <div><label class="lbl" for="hBudget">Presupuesto aproximado</label><select id="hBudget"><option>Aún no lo sé</option><option>Hasta $2 millones</option><option>De $2 a $4 millones</option><option>De $4 a $7 millones</option><option>Más de $7 millones</option></select></div>
-            <div><label class="lbl" for="hWhen">¿Cuándo te gustaría empezar?</label><select id="hWhen"><option>Solo estoy explorando</option><option>En los próximos 3 meses</option><option>En 3 a 6 meses</option><option>En más de 6 meses</option></select></div>
-          </div>
-          <div class="summary-card"><b>Tu casa</b><span id="hSummary"></span></div>
-          <div class="send">
-            <div class="grid-f">
-              <div><label class="lbl" for="hName">Tu nombre</label><input type="text" id="hName" autocomplete="name"></div>
-              <div><label class="lbl" for="hContact">Teléfono o correo</label><input type="text" id="hContact" autocomplete="tel"></div>
-              <div class="full"><label class="lbl" for="hNote">Cuéntanos algo más <span class="help" style="display:inline">(opcional)</span></label><textarea id="hNote" rows="3" placeholder="Por ejemplo: mis papás vivirán con nosotros y necesitan una recámara en planta baja"></textarea></div>
-            </div>
-            <p class="err" id="hErr" role="alert"></p>
-            <div class="btns">
-              <a class="btn gold" id="hWa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-              <a class="btn line" id="hMail" href="#">Enviar por correo</a>
-            </div>
-            <button class="copy" type="button" id="hCopy">Copiar mi resumen</button>
-            <p class="status" id="hStatus" role="status"></p>
-          </div>
-        </div>
-
-        <div class="wiz-nav">
-          <button class="btn line" type="button" id="wBack">← Atrás</button>
-          <button class="btn" type="button" id="wNext">Siguiente →</button>
-        </div>
-      </div>
-
-      <div class="view-house">
-        <div class="house-box"><svg id="houseSvg" role="img"></svg></div>
-        <dl class="nums">
-          <div><dt>Construcción aproximada</dt><dd id="nArea"></dd></div>
-          <div><dt>Pisos</dt><dd id="nFloors"></dd></div>
-          <div><dt>Recámaras y baños</dt><dd id="nRooms"></dd></div>
-        </dl>
-        <div class="extras-chips" id="hChips"></div>
-        <p class="note" id="hFit"></p>
-        <p class="fine">Dibujo y medidas orientativos para platicar tu idea. El diseño y el costo reales se definen después de conocer tu terreno.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sect alt" data-show="casa">
-  <div class="wrap">
-    <div class="head"><h2>Qué pasa después</h2><p class="muted">Sin tecnicismos: así avanzamos contigo.</p></div>
-    <ol class="plain">
-      <li><span class="n">1</span><h3>Conocemos tu terreno</h3><p>Platicamos de tu idea, visitamos el lugar y lo medimos.</p></li>
-      <li><span class="n">2</span><h3>Estudiamos el suelo</h3><p>Revisamos qué hay debajo para saber cómo debe apoyarse tu casa.</p></li>
-      <li><span class="n">3</span><h3>Diseñamos y presupuestamos</h3><p>Afinamos el proyecto y te entregamos planos y presupuesto.</p></li>
-      <li><span class="n">4</span><h3>Construimos</h3><p>Nos encargamos de toda la obra o supervisamos a tu constructor.</p></li>
-      <li><span class="n">5</span><h3>Te entregamos y seguimos cerca</h3><p>Recibes los planos de lo que se construyó y puedes contar con nuestra asistencia técnica.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sect" data-show="casa">
-  <div class="wrap">
-    <div class="head"><h2>Preguntas frecuentes</h2></div>
-    <div class="faq">
-      <details><summary>No sé nada de construcción. ¿Puedo empezar así?<span class="sign" aria-hidden="true">+</span></summary><p>Sí. Solo necesitamos saber cómo quieres vivir. Nosotros traducimos tu idea a planos y cálculos, y te explicamos cada decisión con palabras claras.</p></details>
-      <details><summary>¿Por qué hay que estudiar el suelo?<span class="sign" aria-hidden="true">+</span></summary><p>Porque la misma casa puede necesitar una cimentación distinta según el terreno. Medirlo evita grietas por hundimientos y también evita pagar acero y concreto que tu casa no necesita.</p></details>
-      <details><summary>¿Cuánto cuesta?<span class="sign" aria-hidden="true">+</span></summary><p>Depende del terreno, del tamaño y de los acabados, por eso no damos un precio fijo en línea. Con tu idea y una visita al lugar podemos preparar un presupuesto para tu caso.</p></details>
-      <details><summary>¿Ustedes construyen o solo hacen los planos?<span class="sign" aria-hidden="true">+</span></summary><p>Las dos cosas. Podemos entregarte la casa llave en mano, o hacer el proyecto y supervisar la obra si ya tienes constructor.</p></details>
-      <details><summary>¿Qué documentos recibo?<span class="sign" aria-hidden="true">+</span></summary><p>Según lo que contrates: estudio del terreno, planos, memoria de cálculo y presupuesto. Al terminar la obra, también los planos de lo que realmente se construyó.</p></details>
-      <details><summary>¿Trabajan fuera de la Ciudad de México?<span class="sign" aria-hidden="true">+</span></summary><p>Sí. Nuestra sede está en la Ciudad de México y podemos ir a cualquier punto del país.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ COMPARTIDO ============ -->
-<section class="sect" id="equipo" data-show="proyecto casa inicio" style="background:var(--offwhite)">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Quién te atiende</p>
-      <h2>Tratas directamente con los especialistas</h2>
-      <p class="muted">Los socios fundadores dirigen la empresa y son los responsables del diseño, la optimización económica y la ejecución en obra.</p>
-    </div>
-    <div class="team">
-      <article class="person">
-        <div class="person-t"><span class="mono" aria-hidden="true">AG</span><div><p class="role">Director de Geotecnia e Infraestructura</p><h3>Ing. Alan Jared Gris Medina</h3><p class="muted" style="font-size:.9rem">Ingeniero Civil Geotecnista, UNAM</p></div></div>
-        <ul class="bul">
-          <li>Cimentaciones profundas, taludes, interacción suelo-estructura y campañas masivas de exploración.</li>
-          <li>Coautor e investigador de la obra técnica “Comportamiento de los Suelos”.</li>
-          <li>Especialización en Mecánica de Suelos, Pontificia Universidad Católica de Chile.</li>
-        </ul>
-        <a href="tel:+525530695845">55 3069 5845</a>
-      </article>
-      <article class="person">
-        <div class="person-t"><span class="mono" aria-hidden="true">VR</span><div><p class="role">Director de Estructuras e Hidrología</p><h3>Ing. Víctor Hugo Adrián Rosales Magaña</h3><p class="muted" style="font-size:.9rem">Ingeniero Civil, UNAM</p></div></div>
-        <ul class="bul">
-          <li>Diseño estructural sísmico en concreto y acero, y modelación hidrológica e hidráulica en 2D.</li>
-          <li>Reconocimiento Académico 2025 de ANFEI como Mejor Egresado de Ingeniería, FES Acatlán.</li>
-          <li>Coautor en Urban Water Journal, articulista en Revista IC y ponente en el CICM.</li>
-        </ul>
-        <a href="tel:+525564484618">55 6448 4618</a>
-      </article>
-    </div>
-    <div class="creds"><span class="pill">UNAM</span><span class="pill">ANFEI</span><span class="pill">CICM</span><span class="pill">SMIG</span><span class="pill">Urban Water Journal</span></div>
-  </div>
-</section>
-
-<section class="sect dark" id="contacto" data-show="inicio proyecto casa">
-  <div class="wrap">
-    <div class="contact">
-      <div class="contact-t">
-        <p class="eyebrow" id="ctEye">¿Listo para tu próximo proyecto?</p>
-        <h2 id="ctH">Construyamos con certidumbre técnica y eficiencia financiera</h2>
-        <p id="ctP">Solicita una mesa técnica de evaluación o una cotización en cualquier estado de la República Mexicana.</p>
-        <p><a class="btn gold" href="cotiza.html">Cotiza tu casa en línea</a></p>
-      </div>
-      <div class="channels">
-        <div><small>Correo</small><a href="mailto:contacto@protandem.mx">contacto@protandem.mx</a></div>
-        <div><small>Geotecnia e Infraestructura</small><a href="tel:+525530695845">(+52) 55 3069 5845</a><em>Ing. Alan Jared Gris M.</em></div>
-        <div><small>Estructuras e Hidrología</small><a href="tel:+525564484618">(+52) 55 6448 4618</a><em>Ing. Víctor H. Rosales M.</em></div>
-        <div><small>Alcance</small><strong>Sede en CDMX, despliegue en sitio a nivel nacional</strong></div>
-      </div>
-    </div>
+    <p class="eyebrow ver">¿Listo para tu próximo proyecto?</p>
+    <h2 class="ver">Construyamos con certidumbre técnica y eficiencia financiera</h2>
+    <p class="lede ver">Solicita una revisión técnica o una propuesta para licitaciones, desarrollos inmobiliarios, subcontratos de ingeniería especializada y proyectos llave en mano, en cualquier estado de la República.</p>
+    <div class="row ver"><a class="btn gold" href="contacto.html">Solicitar una mesa técnica <span class="fl">→</span></a><a class="btn ghost" href="proyecto.html">Armar la ficha de mi proyecto</a></div>
   </div>
 </section>
 </main>
-
 <footer class="foot">
-  <div class="wrap"><span>PROTÁNDEM INGENIERÍA S.A.S. DE C.V.</span><span>www.protandem.mx · contacto@protandem.mx · <a href="aviso-privacidad.html">Aviso de privacidad</a></span></div>
+  <div class="wrap">
+    <div class="cols">
+      <div class="marca">
+        <a class="brand" href="index.html" aria-label="Protándem Ingeniería, inicio"><img src="img/isotipo_84.webp" width="42" height="42" alt="" loading="lazy"><span class="wordmark"><b>PROTÁNDEM</b><span>INGENIERÍA</span></span></a>
+        <p>Proyecto ejecutivo y obra civil de principio a fin bajo una misma dirección: menos interferencias entre disciplinas y menos sobrecosto por sobredimensionamiento.</p>
+        <p class="fino">Sede en CDMX · Despliegue a sitio en toda la República Mexicana</p>
+      </div>
+      <div><h2>Sitio</h2><ul><li><a href="firma.html">La firma</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="experiencia.html">Experiencia</a></li><li><a href="firma.html#direccion">Dirección</a></li><li><a href="firma.html#capacidad">Capacidad técnica</a></li></ul></div>
+      <div><h2>Herramientas</h2><ul><li><a href="proyecto.html#ficha">Ficha de proyecto</a></li><li><a href="proyecto.html#explorador">Explorador de cimentaciones</a></li><li><a href="casa.html">Diseña tu casa</a></li></ul></div>
+      <div><h2>Contacto</h2><ul><li><a href="mailto:contacto@protandem.mx">contacto@protandem.mx</a></li><li><a href="tel:+525530695845">(+52) 55 3069 5845</a><br><span class="fino">Geotecnia e Infraestructura</span></li><li><a href="tel:+525564484618">(+52) 55 6448 4618</a><br><span class="fino">Estructuras e Hidrología</span></li></ul></div>
+    </div>
+    <div class="base"><span>© 2026 PROTÁNDEM INGENIERÍA S.A.S. DE C.V.</span><span>Las imágenes del sitio son ilustrativas · <a href="aviso-privacidad.html">Aviso de privacidad</a></span></div>
+  </div>
 </footer>
-
-<script>
-(function(){
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const MAIL='contacto@protandem.mx',WA='525564484618';
-
-/* Rutas */
-const VIEWS=['inicio','proyecto','casa'];
-const COPY={
-  inicio:['¿Listo para tu próximo proyecto?','Construyamos con certidumbre técnica y eficiencia financiera','Cuéntanos qué tienes en mente, en cualquier estado de la República Mexicana.'],
-  proyecto:['¿Listo para optimizar tu próximo proyecto?','Construyamos con certidumbre técnica y eficiencia financiera','Solicita una mesa técnica de evaluación o una cotización formal en cualquier estado de la República Mexicana.'],
-  casa:['¿Prefieres platicarlo?','Llámanos y lo vemos juntos','Si te resulta más fácil hablar con alguien, escríbenos o llámanos. Con gusto resolvemos tus dudas.']
-};
-let current=null;
-function show(view){
-  document.querySelectorAll('[data-show]').forEach(el=>{el.hidden=!el.dataset.show.split(' ').includes(view);});
-  document.querySelectorAll('[data-route]').forEach(a=>{a.dataset.route===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
-  $('ctEye').textContent=COPY[view][0];$('ctH').textContent=COPY[view][1];$('ctP').textContent=COPY[view][2];
-  document.documentElement.dataset.view=view;
-  document.title=view==='casa'?'Tu casa a la medida | Protándem Ingeniería':view==='proyecto'?'Proyectos para empresas | Protándem Ingeniería':'Protándem Ingeniería';
-  current=view;
-}
-function route(){
-  const h=location.hash.slice(1)||'inicio';
-  if(VIEWS.includes(h)){
-    const changed=current!==h;show(h);
-    if(changed)window.scrollTo({top:0,behavior:'auto'});
-    return;
-  }
-  const el=$(h);
-  if(el&&el.dataset.show&&!el.dataset.show.split(' ').includes(current||'')){show(el.dataset.show.split(' ')[0]);el.scrollIntoView();}
-  else if(!current)show('inicio');
-}
-addEventListener('hashchange',route);
-
-/* Controles reutilizables */
-function radios(box,name,items,val,cb){
-  box.innerHTML=items.map((o,i)=>`<label class="opt${o.swatch?' swatch':''}"><input type="radio" name="${name}" id="${name}-${i}" value="${o.v}"${o.v===val?' checked':''}><span>${o.swatch?`<i style="background:${o.swatch}"></i>`:''}<span style="display:block;padding:0;border:0;background:none;color:inherit">${o.t}${o.d?`<small>${o.d}</small>`:''}</span></span></label>`).join('');
-  box.addEventListener('change',e=>cb(e.target.value));
-}
-function fixInner(box){box.querySelectorAll('.opt>span>span').forEach(s=>{s.style.height='auto';});}
-function sendLinks(prefix,subject,getText){
-  const mail=$(prefix+'Mail'),wa=$(prefix+'Wa');
-  const refresh=()=>{const t=getText();mail.href=`mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(t)}`;wa.href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;};
-  const valid=()=>{
-    const n=$(prefix+'Name').value.trim(),c=$(prefix+'Contact').value.trim();
-    const msg=!n?'Escribe tu nombre para saber a quién responder.':!c?'Déjanos un teléfono o un correo para responderte.':'';
-    $(prefix+'Err').textContent=msg;
-    if(msg){(n?$(prefix+'Contact'):$(prefix+'Name')).focus();return false;}
-    return true;
-  };
-  [mail,wa].forEach(a=>{
-    a.addEventListener('pointerdown',refresh);a.addEventListener('focus',refresh);
-    a.addEventListener('click',e=>{
-      refresh();
-      if(!valid()){e.preventDefault();$(prefix+'Status').textContent='';return;}
-      $(prefix+'Status').textContent=a===mail?'Se abrió tu correo con el mensaje listo. Revísalo y pulsa enviar.':'Se abrió WhatsApp con el mensaje listo. Revísalo y pulsa enviar.';
-    });
-  });
-  $(prefix+'Copy').addEventListener('click',()=>{
-    const t=getText();
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$(prefix+'Status').textContent='Copiado. Pégalo en un correo a '+MAIL+'.';}).catch(()=>{$(prefix+'Status').textContent='No se pudo copiar. Escríbenos a '+MAIL+'.';});
-  });
-  refresh();
-  return refresh;
-}
-
-/* Ficha de proyecto */
-const SVC={
-  topo:'Topografía y fotogrametría con dron',ems:'Estudio de mecánica de suelos',cim:'Diseño de cimentación',exc:'Excavación, taludes y sostenimiento',
-  est:'Diseño estructural',ise:'Interacción suelo-estructura',hid:'Estudio hidrológico y drenaje',ins:'Instalaciones y coordinación BIM',
-  val:'Ingeniería de valor y reingeniería',cos:'Costos, catálogo y programa de obra',obr:'Ejecución de obra llave en mano',sup:'Supervisión técnica en sitio',dic:'Dictamen o geotecnia forense'
-};
-const TYPES=[{v:'edificio',t:'Edificio vertical'},{v:'vivienda',t:'Desarrollo habitacional'},{v:'comercial',t:'Comercial u oficinas'},{v:'nave',t:'Nave industrial'},{v:'infra',t:'Puente o infraestructura'},{v:'otro',t:'Otro'}];
-const STAGES=[{v:'idea',t:'Idea o factibilidad',d:'Aún sin diseño'},{v:'ante',t:'Anteproyecto',d:'Ya hay arquitectura o concepto'},{v:'ejec',t:'Proyecto ejecutivo listo',d:'Quiero revisarlo u optimizarlo'},{v:'obra',t:'En obra',d:'Ya se está construyendo'}];
-const NEXT={idea:'Siguiente paso: visita técnica al sitio para definir la campaña de exploración.',ante:'Siguiente paso: mesa técnica para revisar la arquitectura y las alternativas de cimentación.',ejec:'Siguiente paso: revisión de tus planos y memorias para detectar oportunidades de optimización.',obra:'Siguiente paso: visita a la obra para revisar lo ejecutado y definir la supervisión.'};
-const P={type:'edificio',stage:'ante',ov:{}};
-function num(id){return Math.max(0,+$(id).value||0);}
-function suggest(){
-  const s=new Set(),t=P.type,lv=num('pLevels'),b=num('pBase'),v=t==='edificio'||t==='vivienda'||t==='comercial'||t==='otro';
-  if(P.stage==='idea')['topo','ems','cos'].forEach(k=>s.add(k));
-  if(P.stage==='ante')['topo','ems','cim','est','cos'].forEach(k=>s.add(k));
-  if(P.stage==='ejec')['val','cos','obr'].forEach(k=>s.add(k));
-  if(P.stage==='obra')['sup','dic'].forEach(k=>s.add(k));
-  if(P.stage==='idea'||P.stage==='ante'){
-    if(v&&lv>=6)s.add('ise');
-    if(t==='vivienda'||t==='edificio'||t==='comercial')s.add('ins');
-    if(t==='vivienda'||t==='infra')s.add('hid');
-    if(t==='infra'){s.add('exc');s.add('ise');s.delete('ins');}
-    if(t==='nave'){s.add('cim');s.add('est');}
-  }
-  if(v&&b>0&&P.stage!=='obra'&&P.stage!=='ejec')s.add('exc');
-  return s;
-}
-function renderBrief(){
-  const s=suggest(),keys=Object.keys(SVC);
-  const on=k=>P.ov[k]!==undefined?P.ov[k]:s.has(k);
-  const ordered=keys.filter(k=>s.has(k)).concat(keys.filter(k=>!s.has(k)));
-  $('pSvc').innerHTML=ordered.map(k=>`<label><input type="checkbox" id="svc-${k}" data-k="${k}"${on(k)?' checked':''}><span>${SVC[k]}</span>${s.has(k)?'<span class="tagS">Sugerido</span>':'<span></span>'}</label>`).join('');
-  const typ=TYPES.find(x=>x.v===P.type).t,st=STAGES.find(x=>x.v===P.stage).t,infra=P.type==='infra';
-  document.querySelectorAll('[data-vertical]').forEach(e=>{e.hidden=infra;});
-  const size=[num('pArea')?num('pArea').toLocaleString('es-MX')+' m² de construcción':'',!infra&&num('pLevels')?num('pLevels')+' niveles':'',!infra&&num('pBase')?num('pBase')+' sótanos':''].filter(Boolean).join(', ');
-  $('pSum').textContent=`${typ} · ${st}${size?' · '+size:''}${$('pLoc').value.trim()?' · '+$('pLoc').value.trim():''}`;
-  $('pNext').textContent=NEXT[P.stage];
-  refreshBrief&&refreshBrief();
-}
-function briefText(){
-  const typ=TYPES.find(x=>x.v===P.type).t,st=STAGES.find(x=>x.v===P.stage).t,infra=P.type==='infra';
-  const svc=[...document.querySelectorAll('#pSvc input:checked')].map(i=>'- '+SVC[i.dataset.k]).join('\n')||'- Por definir';
-  return ['Hola, Protándem. Quiero revisar este proyecto:','',`Tipo de obra: ${typ}`,`Etapa: ${st}`,`Ubicación: ${$('pLoc').value.trim()||'Por definir'}`,`Construcción: ${num('pArea')||'?'} m²`,`Predio: ${num('pLand')||'?'} m²`].concat(infra?[]:[`Niveles: ${num('pLevels')}`,`Sótanos: ${num('pBase')}`]).concat(['','Alcance de interés:',svc]).concat($('pNote').value.trim()?['','Notas: '+$('pNote').value.trim()]:[]).concat(['',`Nombre: ${$('pName').value.trim()}`,`Empresa: ${$('pCo').value.trim()||'-'}`,`Contacto: ${$('pContact').value.trim()}`]).join('\n');
-}
-let refreshBrief=null;
-radios($('pType'),'ptype',TYPES,P.type,v=>{P.type=v;renderBrief();});
-radios($('pStage'),'pstage',STAGES,P.stage,v=>{P.stage=v;renderBrief();});
-$('briefForm').addEventListener('input',e=>{if(e.target.type!=='radio')renderBrief();});
-$('briefForm').addEventListener('submit',e=>e.preventDefault());
-$('pSvc').addEventListener('change',e=>{P.ov[e.target.dataset.k]=e.target.checked;refreshBrief();});
-['pName','pCo','pContact'].forEach(i=>$(i).addEventListener('input',()=>refreshBrief()));
-refreshBrief=sendLinks('p','Proyecto para Protándem Ingeniería',briefText);
-renderBrief();
-
-/* Explorador */
-const SOIL={relleno:['--soil-fill','pFill'],costra:['--soil-crust','pCrust'],arcilla:['--soil-clay','pClay'],arena:['--soil-sand','pSand'],toba:['--soil-tuff','pTuff'],prof:['--soil-deep','pSand'],roca:['--soil-rock','pRock']};
-const ZONES={
-  lomas:{name:'Lomas',Ts:.3,naf:null,strata:[[0,1.5,'Relleno','relleno',8],[1.5,22,'Toba limoarenosa compacta','toba',48],[22,60,'Roca andesítica','roca',60]]},
-  trans:{name:'Transición',Ts:.8,naf:4,strata:[[0,2,'Relleno','relleno',6],[2,7,'Limo arenoso','costra',14],[7,16,'Arcilla blanda','arcilla',5],[16,32,'Arena limosa compacta','arena',42],[32,60,'Toba','toba',58]]},
-  lac:{name:'Lacustre',Ts:2,naf:2,strata:[[0,2,'Relleno','relleno',6],[2,5,'Costra seca','costra',10],[5,32,'Serie arcillosa superior','arcilla',3],[32,36,'Capa dura','arena',50],[36,48,'Serie arcillosa inferior','arcilla',9],[48,60,'Depósitos profundos','prof',55]]}
-};
-function found(z,n){
-  if(z==='lomas'){
-    const r='Rellenos no controlados y posibles cavidades de antiguas minas.';
-    if(n<=5)return{name:'Zapatas aisladas',kind:'zap',df:1.5,note:r};
-    if(n<=14)return{name:'Zapatas corridas',kind:'zap',df:3,note:r};
-    return{name:'Losa con sótanos',kind:'cajon',df:8,note:'Estabilidad del corte en toba y fracturamiento de la roca.'};
-  }
-  if(z==='trans'){
-    const r='Espesor variable de arcilla y asentamientos diferenciales dentro del predio.';
-    if(n<=4)return{name:'Losa de cimentación',kind:'losa',df:1.5,note:r};
-    if(n<=10)return{name:'Cajón de cimentación',kind:'cajon',df:4,note:r};
-    return{name:'Cajón con pilas de punta',kind:'cajon',df:6,tip:18,pw:6,note:'Apoyo en la arena compacta y contraste de rigidez con la arcilla superior.'};
-  }
-  if(n<=3)return{name:'Losa de cimentación',kind:'losa',df:1.2,note:'Hundimiento regional y compresibilidad alta de la arcilla.'};
-  if(n<=8)return{name:'Cajón compensado',kind:'cajon',df:4,note:'Equilibrio entre el peso del edificio y el suelo excavado, y expansión del fondo durante la excavación.'};
-  if(n<=16)return{name:'Cajón con pilotes de fricción',kind:'cajon',df:5,tip:26,pw:3,note:'Hundimiento regional y capacidad en condición sísmica.'};
-  return{name:'Cajón con pilotes de punta',kind:'cajon',df:7,tip:33,pw:3,note:'Fricción negativa por hundimiento regional y posible emersión aparente del edificio.'};
-}
-function drawSec(svg,zone,levels){
-  const z=ZONES[zone],s=4,W=640,x0=46,xEnd=486,cx=186,above=82,below=60,pad=10;
-  const yG=pad+above*s,Y=d=>yG+d*s,H=yG+below*s+8,bw=30*s,bL=cx-bw/2,bh=levels*3.2*s,cols=[0,1,2,3,4,5].map(i=>bL+i*bw/5),f=found(zone,levels);
-  let t='';
-  z.strata.forEach(a=>{const y=Y(a[0]),h=(a[1]-a[0])*s;t+=`<rect x="${x0}" y="${y}" width="${xEnd-x0}" height="${h}" style="fill:var(${SOIL[a[3]][0]})"/><rect x="${x0}" y="${y}" width="${xEnd-x0}" height="${h}" fill="url(#${SOIL[a[3]][1]})"/><line x1="${x0}" x2="${xEnd}" y1="${y}" y2="${y}" style="stroke:var(--slate-dark);stroke-width:.7"/>`;});
-  if(z.naf){const y=Y(z.naf);t+=`<line x1="${x0}" x2="${xEnd}" y1="${y}" y2="${y}" style="stroke:var(--water);stroke-width:1.2;stroke-dasharray:6 4"/><path d="M${xEnd-58} ${y-8}h10l-5 8z" style="fill:var(--water)"/><text class="w" x="${xEnd-44}" y="${y-3}">NAF</text>`;}
-  const yD=Y(f.df),A='var(--bronze-dark)';
-  if(f.tip){(f.pw>=5?cols:cols.concat(cols.slice(0,5).map(c=>c+bw/10))).forEach(x=>{t+=`<line x1="${x}" x2="${x}" y1="${yD}" y2="${Y(f.tip)}" style="stroke:${A};stroke-width:${f.pw}"/>`;});}
-  if(f.kind==='cajon'||f.kind==='losa'){
-    t+=`<rect x="${bL-2}" y="${yG}" width="${bw+4}" height="${yD-yG}" style="fill:var(--white);stroke:${A};stroke-width:2"/><rect x="${bL-2}" y="${yD-3}" width="${bw+4}" height="3" style="fill:${A}"/>`;
-    if(f.df>=4)for(let d=3.2;d<f.df-.5;d+=3.2)t+=`<line x1="${bL}" x2="${bL+bw}" y1="${Y(d)}" y2="${Y(d)}" style="stroke:var(--slate-dark);stroke-width:.6"/>`;
-  }else cols.forEach(x=>{t+=`<line x1="${x}" x2="${x}" y1="${yG}" y2="${yD}" style="stroke:${A};stroke-width:2"/><rect x="${x-5.6}" y="${yD-1.8}" width="11.2" height="3.6" style="fill:${A}"/>`;});
-  t+=`<rect x="${bL}" y="${yG-bh}" width="${bw}" height="${bh}" style="fill:var(--white)"/>`;
-  for(let i=1;i<=levels;i++){const y=yG-i*12.8;t+=`<line x1="${bL}" x2="${bL+bw}" y1="${y}" y2="${y}" style="stroke:var(--slate-dark);stroke-width:${i===levels?1.6:.8}"/>`;}
-  cols.forEach(x=>{t+=`<line x1="${x}" x2="${x}" y1="${yG}" y2="${yG-bh}" style="stroke:var(--slate-dark);stroke-width:1.3"/>`;});
-  t+=`<text class="b" x="${bL+bw+10}" y="${yG-bh+11}">${levels} niveles</text><text x="${bL+bw+10}" y="${yG-bh+25}">${(levels*3.2).toFixed(1)} m</text>`;
-  t+=`<line x1="${x0}" x2="${xEnd}" y1="${yG}" y2="${yG}" style="stroke:var(--slate-dark);stroke-width:2"/>`;
-  const xR=x0-10;t+=`<line x1="${xR}" x2="${xR}" y1="${Y(0)-80*s}" y2="${Y(below)}" style="stroke:var(--slate-dark)"/>`;
-  for(let d=-80;d<=below;d+=10){if(d<0&&d%20)continue;const y=Y(d);t+=`<line x1="${xR-4}" x2="${xR+4}" y1="${y}" y2="${y}" style="stroke:var(--slate-dark)"/><text class="bare" x="${xR-7}" y="${y+3.5}" text-anchor="end">${d===0?'±0':d<0?'+'+(-d):'−'+d}</text>`;}
-  const lx=bL+bw+12;z.strata.forEach(a=>{const y=a[3]==='relleno'?yG-5:Y((a[0]+a[1])/2)+3.5;t+=`<text x="${lx}" y="${y}">${a[2]}</text>`;});
-  if(f.tip)t+=`<text class="ac" x="${bL}" y="${Y(f.tip)+13}">Punta a −${f.tip} m</text>`;
-  t+=`<text class="ac" x="${f.tip?bL-6:bL}" y="${Y(f.df)+(f.tip?-4:14)}" text-anchor="${f.tip?'end':'start'}">Df ${f.df} m</text>`;
-  const a0=xEnd+22,a1=W-10,X=n=>a0+(a1-a0)*Math.min(n,60)/60;
-  t+=`<text class="b bare" x="${a0}" y="${yG-34}">N-SPT</text><text class="bare" x="${a0}" y="${yG-20}">golpes / 30 cm</text>`;
-  [0,20,40,60].forEach(n=>{t+=`<line x1="${X(n)}" x2="${X(n)}" y1="${yG}" y2="${Y(below)}" style="stroke:var(--border)"/><text class="bare" x="${X(n)}" y="${yG-5}" text-anchor="middle">${n}</text>`;});
-  const pts=[];for(let d=.75;d<below;d+=1.5){const a=z.strata.find(q=>d>=q[0]&&d<q[1]),n=Math.max(1,Math.min(60,a[4]*(1+Math.sin(d*2.3)*.18+Math.cos(d*.9)*.1)));pts.push(X(n).toFixed(1)+','+Y(d).toFixed(1));}
-  t+=`<polyline points="${pts.join(' ')}" fill="none" style="stroke:var(--bronze-dark);stroke-width:1.8;stroke-linejoin:round"/><line x1="${a0}" x2="${a1}" y1="${yG}" y2="${yG}" style="stroke:var(--slate-dark)"/>`;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=t;
-}
-function ex(){
-  const zone=document.querySelector('input[name=zone]:checked').value,n=+$('lv').value,z=ZONES[zone],f=found(zone,n);
-  $('lvOut').textContent=n;drawSec($('exSvg'),zone,n);
-  $('exSvg').setAttribute('aria-label',`Corte a escala: edificio de ${n} niveles en zona ${z.name}, con ${f.name.toLowerCase()}.`);
-  $('rFound').textContent=f.name;$('rNote').textContent=f.note;
-  const T=.1*n,r=T/z.Ts,st=r>=.8&&r<=1.2?['bad','Cerca de resonancia']:r>=.6&&r<=1.4?['warn','Revisar amplificación']:['ok','Periodos separados'];
-  $('rPer').innerHTML=`<span class="chip ${st[0]}">${st[1]}</span><small>Edificio T ≈ ${T.toFixed(1)} s, suelo Ts ≈ ${z.Ts.toFixed(1)} s, relación ${r.toFixed(2)}</small>`;
-  const dep=Math.min(60,Math.ceil(Math.max((f.tip||0)+10,f.df+15)/5)*5);
-  const how=zone==='lomas'?'Sondeos mixtos con SPT':zone==='trans'?'Sondeos mixtos con SPT y presiómetro':'SPT y muestreo inalterado';
-  $('rExp').innerHTML=`${how}, a unos ${dep} m<small>El número de sondeos depende del predio y las colindancias.</small>`;
-}
-document.querySelectorAll('input[name=zone]').forEach(i=>i.addEventListener('change',ex));
-$('lv').addEventListener('input',ex);ex();
-
-/* Áreas de servicio */
-const AREAS=[
- ['Área 01 · Geotecnia e infraestructura','Estudios de mecánica de suelos y rocas','Planeación, campo, caracterización y modelado numérico para edificación, puentes, viaductos, túneles e infraestructura terrestre.',['Exploración con sondeos mixtos, SPT, ensayos presiométricos y muestreo inalterado.','Cimentaciones superficiales y profundas: capacidad de carga y asentamientos.','Taludes, excavaciones profundas, muros Milán, tablestacados, anclajes, concreto lanzado y túneles (FEM 2D/3D).','Geotecnia forense y dictámenes periciales.']],
- ['Área 02 · Estructuras e hidrología','Diseño estructural avanzado','Concreto reforzado, acero y sistemas compuestos para edificación vertical, naves, puentes, pasarelas y estaciones.',['Análisis estático, pseudoestático y dinámico modal espectral, control de derivas, torsión y efectos de segundo orden.','Diseño por capacidad y detallamiento de conexiones, placas base, soldaduras y anclajes.','Ingeniería de valor: optimización de proyectos existentes para reducir acero y concreto.']],
- ['Área 03 · El eslabón central','Interacción suelo-estructura estática y dinámica','Modelamos la compatibilidad real de deformaciones entre terreno y superestructura, en lugar de suponer apoyos empotrados.',['Resortes no lineales (curvas p-y, t-z, Q-z), módulos de reacción calibrados y medios continuos en elementos finitos.','Redistribución exacta de esfuerzos para evitar fisuras por asentamientos diferenciales.']],
- ['Área 04 · Ingeniería del agua','Estudios hidrológicos y modelación hidráulica','Análisis de cuencas, lluvias extremas y escurrimientos para proteger desarrollos e infraestructura.',['Modelación 2D de inundaciones fluviales y pluviales urbanas.','Obras de drenaje transversal, puentes cajón y alcantarillas.','Redes de agua potable, alcantarillado y sistemas de regulación.']],
- ['Área 05 · Geomática y territorio','Levantamientos topográficos y fotogrametría','Datos geoespaciales de alta precisión para el desplante del proyecto y el control volumétrico de obra.',['Estación total y GNSS/GPS de doble frecuencia.','Drones: ortomosaicos, nubes de puntos y modelos digitales de elevación.','Integración en QGIS y trazo geométrico en Civil 3D.']],
- ['Área 06 · Ingeniería MEP e hidrosanitaria','Diseño y coordinación de instalaciones','Instalaciones compatibilizadas con la geometría estructural y la cimentación.',['Redes hidrosanitarias, pluvial y sistemas de bombeo.','Coordinación BIM (Revit / AutoCAD) para eliminar interferencias.','Planos As-Built, catálogos de conceptos y especificaciones.']],
- ['Área 07 · Construcción y gerencia de obra','Ejecución constructiva del proyecto integral','Materializamos en campo lo que diseñamos en gabinete, respetando las hipótesis de cálculo y el presupuesto pactado.',['Obra civil, cimentaciones, estructuras de concreto y acero e instalaciones.','Cuantificación, precios unitarios y programación de obra.','Supervisión técnica y acompañamiento posterior a la construcción.']]
-];
-$('areas').innerHTML=AREAS.map((a,i)=>`<details${i===0?' open':''}><summary><span><small>${a[0]}</small><b>${a[1]}</b></span><span class="sign" aria-hidden="true">+</span></summary><div class="area-b"><p class="muted">${a[2]}</p><ul class="bul">${a[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
-
-/* Configurador de casa */
-const H={lot:'si',floors:2,beds:3,baths:3,cars:2,extras:new Set(['jardin','terraza']),style:'contemporaneo',facade:'blanco',step:0};
-const EXTRAS=[{v:'jardin',t:'Jardín',a:0},{v:'terraza',t:'Terraza',a:10},{v:'estudio',t:'Estudio u oficina',a:12},{v:'lavado',t:'Cuarto de lavado',a:6},{v:'servicio',t:'Cuarto de servicio',a:12},{v:'tv',t:'Sala de TV',a:16},{v:'gym',t:'Gimnasio en casa',a:18},{v:'bodega',t:'Bodega',a:6},{v:'roof',t:'Roof garden',d:'Terraza en la azotea',a:0},{v:'alberca',t:'Alberca',a:0},{v:'solar',t:'Paneles solares',a:0},{v:'cisterna',t:'Captación de lluvia',a:0}];
-const STYLES=[{v:'contemporaneo',t:'Contemporáneo',d:'Líneas limpias y volados',flat:1},{v:'minimalista',t:'Minimalista',d:'Formas simples y ventanales',flat:1},{v:'mexicano',t:'Mexicano',d:'Teja, arcos y calidez',flat:0},{v:'clasico',t:'Clásico',d:'Techo a dos aguas',flat:0}];
-const FACADES=[{v:'blanco',t:'Aplanado blanco',swatch:'#F3F1EC'},{v:'piedra',t:'Piedra',swatch:'#B9AD9B'},{v:'madera',t:'Madera',swatch:'#A27B57'},{v:'concreto',t:'Concreto aparente',swatch:'#A6A9AB'}];
-const STEPS=['Terreno','Espacios','Extras','Estilo','Enviar'];
-const LOTS=[{v:'si',t:'Sí, ya lo tengo'},{v:'proceso',t:'Estoy por comprarlo'},{v:'no',t:'Todavía no'}];
-function area(){
-  let a=42+18+Math.max(0,H.beds-1)*12+H.baths*5+H.cars*15+(H.floors-1)*8;
-  H.extras.forEach(k=>{a+=EXTRAS.find(e=>e.v===k).a;});
-  return Math.round(a*1.15/5)*5;
-}
-function drawHouse(){
-  const W=620,H0=400,gy=304,a=area(),fp=a/H.floors,w=Math.max(240,Math.min(410,150+fp*1.3)),fh=72,x=(W-w)/2,top=gy-H.floors*fh;
-  const st=H.style,col=FACADES.find(f=>f.v===H.facade).swatch,ink='#121417',flat=st==='contemporaneo'||st==='minimalista',ex=k=>H.extras.has(k);
-  const glass='#CFE0E6';let t='';
-  // Terreno y cimentación
-  t+=`<rect x="0" y="${gy}" width="${W}" height="${H0-gy}" fill="#A98A6B"/><rect x="0" y="${gy}" width="${W}" height="${H0-gy}" fill="url(#pClay)"/><rect x="0" y="${gy}" width="${W}" height="8" fill="${ex('jardin')?'#7C8F5E':'#C5A77C'}"/>`;
-  t+=`<rect x="${x-8}" y="${gy}" width="${w+16}" height="16" fill="#2A2E35"/>`;
-  for(let i=0;i<=4;i++){const px=x+i*w/4;t+=`<rect x="${px-5}" y="${gy+16}" width="10" height="20" fill="#2A2E35"/>`;}
-  t+=`<text x="${W/2}" y="${gy+56}" text-anchor="middle" style="fill:#fff;paint-order:stroke;stroke:#5A4630;stroke-width:3px">La cimentación se define con el estudio de tu terreno</text>`;
-  // Cuerpo
-  t+=`<rect x="${x}" y="${top}" width="${w}" height="${gy-top}" fill="${col}" stroke="${ink}" stroke-width="1.5"/>`;
-  if(H.facade==='piedra')for(let y=top+8;y<gy;y+=12)t+=`<line x1="${x}" x2="${x+w}" y1="${y}" y2="${y}" stroke="${ink}" stroke-opacity=".16"/>`;
-  if(H.facade==='madera')for(let v=x+10;v<x+w;v+=11)t+=`<line x1="${v}" x2="${v}" y1="${top}" y2="${gy}" stroke="${ink}" stroke-opacity=".16"/>`;
-  if(H.facade==='concreto')for(let v=x+w/6;v<x+w-1;v+=w/6)for(let y=top+fh/2;y<gy;y+=fh/2)t+=`<circle cx="${v}" cy="${y}" r="1.2" fill="${ink}" fill-opacity=".3"/>`;
-  for(let i=1;i<H.floors;i++){const y=gy-i*fh;t+=`<line x1="${x}" x2="${x+w}" y1="${y}" y2="${y}" stroke="${ink}" stroke-opacity=".5"/>`;}
-  // Cochera
-  const garW=Math.min(H.cars,3)*40,garX=x+w-garW-10;
-  if(H.cars>0){t+=`<rect x="${garX}" y="${gy-40}" width="${garW}" height="40" fill="#E2DED8" stroke="${ink}"/>`;for(let y=gy-32;y<gy;y+=8)t+=`<line x1="${garX}" x2="${garX+garW}" y1="${y}" y2="${y}" stroke="${ink}" stroke-opacity=".35"/>`;}
-  // Puerta
-  const dX=x+18,dW=st==='mexicano'?26:24;
-  if(st==='mexicano')t+=`<path d="M${dX} ${gy}v-27a13 13 0 0 1 26 0v27z" fill="#6B4A2C" stroke="${ink}"/>`;
-  else t+=`<rect x="${dX}" y="${gy-40}" width="${dW}" height="40" fill="#2A2E35"/><circle cx="${dX+18}" cy="${gy-20}" r="1.6" fill="#C5A47E"/>`;
-  // Ventanas
-  const win=(wx,wy,ww,wh)=>st==='mexicano'?`<path d="M${wx} ${wy+wh}v-${wh-ww/2}a${ww/2} ${ww/2} 0 0 1 ${ww} 0v${wh-ww/2}z" fill="${glass}" stroke="${ink}"/>`:`<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="${glass}" stroke="${ink}"/>`+(st==='clasico'?`<path d="M${wx+ww/2} ${wy}v${wh}M${wx} ${wy+wh/2}h${ww}" stroke="${ink}" stroke-opacity=".6"/>`:'');
-  const ww=st==='minimalista'?64:36;
-  for(let f=0;f<H.floors;f++){
-    const y=gy-(f+1)*fh+12,l=x+(f===0?54:14),r=x+w-(f===0&&H.cars>0?garW+18:14)-((H.floors>1&&f===H.floors-1&&ex('terraza'))?52:0),n=Math.max(1,Math.floor((r-l+10)/(ww+12)));
-    if(r-l>ww)for(let i=0;i<n;i++){const gap=(r-l-n*ww)/Math.max(1,n);t+=win(l+gap/2+i*(ww+gap),y,ww,fh-26);}
-  }
-  // Terraza
-  if(ex('terraza')){
-    if(H.floors>1){const y=top+fh,tx=x+w-46;t+=`<rect x="${tx}" y="${y-50}" width="38" height="50" fill="${glass}" stroke="${ink}"/><path d="M${tx+19} ${y-50}v50" stroke="${ink}" stroke-opacity=".6"/><path d="M${x+w} ${y}h24" stroke="${ink}" stroke-width="4"/><path d="M${x+w+24} ${y}v-20M${x+w} ${y-20}h24M${x+w+8} ${y}v-20M${x+w+16} ${y}v-20" stroke="${ink}" stroke-width="1.3" fill="none"/>`;}
-    else{const px=x-46;t+=`<path d="M${px} ${gy}v-44M${px} ${gy-44}h46M${px+15} ${gy-44}v5M${px+30} ${gy-44}v5" stroke="${ink}" stroke-width="2" fill="none"/>`;}
-  }
-  // Techo
-  if(st==='contemporaneo')t+=`<rect x="${x-16}" y="${top-10}" width="${w+32}" height="10" fill="#2A2E35"/><rect x="${x-16}" y="${top-2}" width="${w+32}" height="2" fill="#C5A47E"/>`;
-  if(st==='minimalista')t+=`<rect x="${x-2}" y="${top-6}" width="${w+4}" height="6" fill="#2A2E35"/>`;
-  if(st==='clasico')t+=`<path d="M${x-14} ${top}L${x+w/2} ${top-50}L${x+w+14} ${top}z" fill="#2A2E35"/>`;
-  if(st==='mexicano'){t+=`<path d="M${x-16} ${top}L${x+22} ${top-40}H${x+w-22}L${x+w+16} ${top}z" fill="#A9583A"/>`;for(let v=x+4;v<x+w;v+=12)t+=`<line x1="${v}" y1="${top}" x2="${v+6}" y2="${top-40}" stroke="#121417" stroke-opacity=".2"/>`;}
-  if(ex('solar')){const sy=flat?top-16:top-30,sx=x+w/2-40;t+=`<g transform="${flat?'':`rotate(-4 ${sx} ${sy})`}"><rect x="${sx}" y="${sy}" width="80" height="7" fill="#1E3550" stroke="${ink}"/><path d="M${sx+20} ${sy}v7M${sx+40} ${sy}v7M${sx+60} ${sy}v7" stroke="#8FB0D0"/></g>`;}
-  if(ex('roof')&&flat){const ry=top-10;t+=`<path d="M${x+6} ${ry}v-16M${x+6} ${ry-16}h60M${x+66} ${ry-16}v16" stroke="${ink}" stroke-width="1.5" fill="none"/>`;[x+w-70,x+w-48,x+w-26].forEach(c=>{t+=`<circle cx="${c}" cy="${ry-9}" r="8" fill="#7C8F5E"/>`;});}
-  // Exterior
-  const tree=(c,h,r)=>`<rect x="${c-2.5}" y="${gy-h}" width="5" height="${h}" fill="#6B4A2C"/><circle cx="${c}" cy="${gy-h-r*.5}" r="${r}" fill="#7C8F5E"/><circle cx="${c-r*.5}" cy="${gy-h+1}" r="${r*.6}" fill="#6E8253"/>`;
-  if(ex('jardin')){t+=tree(Math.max(30,x-70),44,24);if(!ex('alberca'))t+=tree(Math.min(W-30,x+w+58),32,18);}
-  if(ex('alberca')){const px=x+w+14,pw=Math.max(40,W-px-8);t+=`<rect x="${px}" y="${gy}" width="${pw}" height="12" fill="#6FB8D2" stroke="${ink}"/>`;}
-  if(ex('cisterna'))t+=`<rect x="${x-34}" y="${gy+6}" width="24" height="16" fill="#8A9299" stroke="${ink}"/>`;
-  // Persona para escala
-  const pxs=x-18;t+=`<g fill="${ink}" fill-opacity=".72"><circle cx="${pxs}" cy="${gy-29}" r="3.4"/><rect x="${pxs-3.2}" y="${gy-25}" width="6.4" height="25" rx="2.5"/></g>`;
-  $('houseSvg').setAttribute('viewBox',`0 0 ${W} ${H0}`);$('houseSvg').innerHTML=t;
-  const sum=`Casa ${STYLES.find(s=>s.v===st).t.toLowerCase()} de ${H.floors} ${H.floors===1?'piso':'pisos'}, unos ${a} m², ${H.beds} recámaras y ${H.baths} baños.`;
-  $('houseSvg').setAttribute('aria-label','Dibujo de tu casa. '+sum);
-}
-function plural(n,s,p){return n+' '+(n===1?s:p);}
-function renderHouse(){
-  drawHouse();
-  const a=area();
-  $('nArea').textContent=`${a} m²`;$('nFloors').textContent=H.floors;$('nRooms').textContent=`${H.beds} y ${H.baths}`;
-  const ex=[...H.extras].map(k=>EXTRAS.find(e=>e.v===k).t);
-  $('hChips').innerHTML=(H.cars?[plural(H.cars,'auto en cochera','autos en cochera')]:[]).concat(ex).map(x=>`<span class="pill">${esc(x)}</span>`).join('');
-  const land=num('hLand'),fp=Math.round(a/H.floors),fit=$('hFit');
-  fit.className='note';
-  if(H.lot!=='si'){fit.textContent=`Para esta casa conviene buscar un terreno de ${Math.ceil(fp/.6/10)*10} m² o más. Te ayudamos a revisar opciones antes de comprar.`;}
-  else if(!land){fit.textContent='Dinos cuánto mide tu terreno para revisar si tu casa cabe bien.';}
-  else{
-    const r=fp/land;
-    if(r>.75&&H.floors<3){fit.className='note warn';fit.textContent=`Tu casa ocuparía cerca del ${Math.round(r*100)}% del terreno. Agregar un piso dejaría más espacio libre.`;}
-    else if(r>.75){fit.className='note warn';fit.textContent=`Tu casa ocuparía cerca del ${Math.round(r*100)}% del terreno. Conviene revisar el tamaño contigo.`;}
-    else fit.textContent=`Tu casa ocuparía cerca del ${Math.round(r*100)}% de tu terreno. Cada municipio fija cuánto se puede construir; nosotros lo revisamos.`;
-  }
-  $('hRoofNote').hidden=!(H.extras.has('roof')&&!STYLES.find(s=>s.v===H.style).flat);
-  $('hLandBox').hidden=H.lot!=='si';
-  $('hSummary').textContent=`${STYLES.find(s=>s.v===H.style).t}, ${FACADES.find(f=>f.v===H.facade).t.toLowerCase()}. ${plural(H.floors,'piso','pisos')}, ${plural(H.beds,'recámara','recámaras')}, ${plural(H.baths,'baño','baños')}, ${H.cars?plural(H.cars,'auto','autos'):'sin cochera'}. Unos ${a} m²${ex.length?'. Con: '+ex.join(', ').toLowerCase():''}.`;
-  refreshHouse&&refreshHouse();
-}
-function houseText(){
-  const lot=LOTS.find(l=>l.v===H.lot).t,ex=[...H.extras].map(k=>EXTRAS.find(e=>e.v===k).t);
-  return ['Hola, Protándem. Quiero construir mi casa:','',`Terreno: ${lot}${H.lot==='si'&&num('hLand')?` (${num('hLand')} m²)`:''}`,`Ubicación: ${$('hLoc').value.trim()||'Por definir'}`,`Pisos: ${H.floors}`,`Recámaras: ${H.beds}`,`Baños: ${H.baths}`,`Cochera: ${H.cars} ${H.cars===1?'auto':'autos'}`,`Extras: ${ex.join(', ')||'Ninguno'}`,`Estilo: ${STYLES.find(s=>s.v===H.style).t}`,`Fachada: ${FACADES.find(f=>f.v===H.facade).t}`,`Construcción aproximada: ${area()} m²`,`Presupuesto: ${$('hBudget').value}`,`Para empezar: ${$('hWhen').value}`].concat($('hNote').value.trim()?['','Notas: '+$('hNote').value.trim()]:[]).concat(['',`Nombre: ${$('hName').value.trim()}`,`Contacto: ${$('hContact').value.trim()}`]).join('\n');
-}
-let refreshHouse=null;
-radios($('hLot'),'hlot',LOTS,H.lot,v=>{H.lot=v;renderHouse();});
-radios($('hFloors'),'hfloors',[{v:'1',t:'1 piso'},{v:'2',t:'2 pisos'},{v:'3',t:'3 pisos'}],String(H.floors),v=>{H.floors=+v;renderHouse();});
-radios($('hStyle'),'hstyle',STYLES,H.style,v=>{H.style=v;renderHouse();});
-radios($('hFacade'),'hfacade',FACADES,H.facade,v=>{H.facade=v;renderHouse();});
-['hLot','hFloors','hStyle','hFacade','pType','pStage'].forEach(i=>fixInner($(i)));
-$('hExtras').innerHTML=EXTRAS.map(e=>`<label class="opt"><input type="checkbox" id="x-${e.v}" value="${e.v}"${H.extras.has(e.v)?' checked':''}><span>${e.t}${e.d?`<small>${e.d}</small>`:''}</span></label>`).join('');
-$('hExtras').addEventListener('change',e=>{e.target.checked?H.extras.add(e.target.value):H.extras.delete(e.target.value);renderHouse();});
-const COUNT=[['beds','Recámaras','',1,6],['baths','Baños','Cuenta los medios baños como uno',1,6],['cars','Autos en cochera','',0,4]];
-$('hCounters').innerHTML=COUNT.map(c=>`<div class="counter"><div><b>${c[1]}</b>${c[2]?`<span class="help">${c[2]}</span>`:''}</div><div class="ctl" role="group" aria-label="${c[1]}"><button type="button" data-c="${c[0]}" data-d="-1" aria-label="Quitar ${c[1].toLowerCase()}">−</button><output id="c-${c[0]}">${H[c[0]]}</output><button type="button" data-c="${c[0]}" data-d="1" aria-label="Agregar ${c[1].toLowerCase()}">+</button></div></div>`).join('');
-function syncCounters(){COUNT.forEach(c=>{$('c-'+c[0]).textContent=H[c[0]];document.querySelector(`[data-c=${c[0]}][data-d="-1"]`).disabled=H[c[0]]<=c[3];document.querySelector(`[data-c=${c[0]}][data-d="1"]`).disabled=H[c[0]]>=c[4];});}
-$('hCounters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=COUNT.find(x=>x[0]===b.dataset.c);H[c[0]]=Math.min(c[4],Math.max(c[3],H[c[0]]+ +b.dataset.d));syncCounters();renderHouse();});
-syncCounters();
-['hLoc','hLand','hName','hContact','hNote'].forEach(i=>$(i).addEventListener('input',renderHouse));
-['hBudget','hWhen'].forEach(i=>$(i).addEventListener('change',()=>refreshHouse()));
-function goStep(n,scroll){
-  H.step=Math.max(0,Math.min(STEPS.length-1,n));
-  document.querySelectorAll('[data-pane]').forEach(p=>{p.hidden=+p.dataset.pane!==H.step;});
-  $('stepper').innerHTML=STEPS.map((s,i)=>`<button type="button" data-s="${i}" class="${i<H.step?'done':''}"${i===H.step?' aria-current="step"':''}>${i+1}. ${s}</button>`).join('');
-  $('wBack').style.visibility=H.step===0?'hidden':'visible';
-  $('wNext').hidden=H.step===STEPS.length-1;
-  $('wNext').textContent=H.step===STEPS.length-2?'Ver mi resumen →':'Siguiente →';
-  if(scroll){const w=document.querySelector('.wizard');if(w.getBoundingClientRect().top<70||matchMedia('(max-width:920px)').matches)w.scrollIntoView({block:'start'});}
-}
-$('stepper').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goStep(+b.dataset.s,true);});
-$('wNext').addEventListener('click',()=>goStep(H.step+1,true));
-$('wBack').addEventListener('click',()=>goStep(H.step-1,true));
-refreshHouse=sendLinks('h','Quiero construir mi casa',houseText);
-goStep(0);renderHouse();
-
-route();
-})();
-</script>
+<button class="subir" type="button" aria-label="Volver arriba">↑</button>
+<script src="js/sitio.js" defer></script><script src="js/escena.js" defer></script>
 </body>
 </html>

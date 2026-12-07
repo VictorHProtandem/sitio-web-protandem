@@ -1,0 +1,17 @@
+/* Generado por construir.py desde 01_branding/paleta/paleta.json. No editar a mano. */
+:root{
+  --slate-dark:#121417;
+  --slate-medium:#1C1F24;
+  --slate-light:#2A2E35;
+  --bronze:#C5A47E;
+  --bronze-light:#E2C9A6;
+  --bronze-dark:#8C6D46;
+  --bronze-text:#8C6D46;
+  --white:#FFFFFF;
+  --offwhite:#F7F6F4;
+  --text:#1E2022;
+  --muted:#5A6065;
+  --border:#E2DED8;
+  --on-dark:#D8D4CE;
+  --on-dark-2:#A8AEB5;
+}
